@@ -20,7 +20,7 @@ lvgl:
     - id: style_footer
       bg_color: 0xF0F0F0
       border_width: 0
-      pad_left: 16
-      pad_right: 16
+      pad_left: 0
+      pad_right: 0
       pad_top: 8
       pad_bottom: 8

@@ -106,6 +106,9 @@ touchscreen:
   id: t5_touch
   display: t5_display
   update_interval: 100ms
+  transform:
+    swap_xy: true
+    mirror_y: true
   on_touch:
     - logger.log:
         format: "Touch x=%d y=%d"
