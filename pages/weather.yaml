@@ -1,0 +1,21 @@
+# Weather page.
+
+lvgl:
+  pages:
+    - id: page_weather
+      widgets:
+        - label:
+            id: lbl_weather_title
+            align: top_mid
+            y: 136
+            text_font: font_roboto_34
+            text_color: black
+            text: "Weather"
+
+        - label:
+            id: lbl_weather_state
+            align: top_mid
+            y: 196
+            text_font: font_roboto_28
+            text_color: black
+            text: "Weather: ---"

@@ -1,8 +1,0 @@
-# Sensors for Rooms page widgets.
-# Add Home Assistant entities here when room widgets are ready.
-
-# sensor:
-#   - platform: homeassistant
-#     id: room_temp_living
-#     entity_id: sensor.living_room_temperature
-#     internal: true

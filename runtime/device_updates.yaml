@@ -1,0 +1,330 @@
+interval:
+  - interval: 30s
+    then:
+      - if:
+          condition:
+            lambda: |-
+              return id(ha_time).now().is_valid();
+          then:
+            - lvgl.label.update:
+                id: lbl_header_time
+                text: !lambda |-
+                  return id(ha_time).now().strftime("%H:%M");
+            - lvgl.label.update:
+                id: lbl_date
+                text: !lambda |-
+                  return id(ha_time).now().strftime("%a %d %b %Y");
+          else:
+            - lvgl.label.update:
+                id: lbl_header_time
+                text: "--:--"
+            - lvgl.label.update:
+                id: lbl_date
+                text: "Waiting for HA time..."
+      - if:
+          condition:
+            wifi.connected:
+          then:
+            - lvgl.label.update:
+                id: lbl_header_wifi_icon
+                text: "\U000F05A9"
+          else:
+            - lvgl.label.update:
+                id: lbl_header_wifi_icon
+                text: "\U000F05AA"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(battery_level).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_header_battery_pct
+                text:
+                  format: "%.0f%%"
+                  args: [ id(battery_level).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_header_battery_pct
+                text: "--%"
+      - if:
+          condition:
+            lambda: |-
+              return !id(weather_forecast_home).state.empty();
+          then:
+            - lvgl.label.update:
+                id: lbl_weather_state
+                text: !lambda |-
+                  return std::string("Weather: ") + id(weather_forecast_home).state;
+          else:
+            - lvgl.label.update:
+                id: lbl_weather_state
+                text: "Weather: ---"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(ha_battery_soc).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_power_battery_soc
+                text:
+                  format: "Battery SOC: %.0f %%"
+                  args: [ id(ha_battery_soc).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_power_battery_soc
+                text: "Battery SOC: -- %"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(battery_level).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_power_device_battery
+                text:
+                  format: "Device Battery: %.0f %%"
+                  args: [ id(battery_level).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_power_device_battery
+                text: "Device Battery: -- %"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(livingroom_temp).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_livingroom_temp
+                text:
+                  format: "T: %.1f C"
+                  args: [ id(livingroom_temp).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_livingroom_temp
+                text: "T: --.- C"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(livingroom_humidity).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_livingroom_humidity
+                text:
+                  format: "H: %.1f %%"
+                  args: [ id(livingroom_humidity).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_livingroom_humidity
+                text: "H: --.- %"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(bedroom_temp).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_bedroom_temp
+                text:
+                  format: "T: %.1f C"
+                  args: [ id(bedroom_temp).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_bedroom_temp
+                text: "T: --.- C"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(bedroom_humidity).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_bedroom_humidity
+                text:
+                  format: "H: %.1f %%"
+                  args: [ id(bedroom_humidity).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_bedroom_humidity
+                text: "H: --.- %"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(bathroom_temp).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_bathroom_temp
+                text:
+                  format: "T: %.1f C"
+                  args: [ id(bathroom_temp).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_bathroom_temp
+                text: "T: --.- C"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(bathroom_humidity).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_bathroom_humidity
+                text:
+                  format: "H: %.1f %%"
+                  args: [ id(bathroom_humidity).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_bathroom_humidity
+                text: "H: --.- %"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(corridor_temp).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_corridor_temp
+                text:
+                  format: "T: %.1f C"
+                  args: [ id(corridor_temp).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_corridor_temp
+                text: "T: --.- C"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(corridor_humidity).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_corridor_humidity
+                text:
+                  format: "H: %.1f %%"
+                  args: [ id(corridor_humidity).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_corridor_humidity
+                text: "H: --.- %"
+
+      - if:
+          condition:
+            lambda: |-
+              return id(pv1800_work_state).state == "bypass";
+          then:
+            - lvgl.label.update:
+                id: lbl_overview_source_icon
+                text: "\U000F0D3E"
+                text_color: 0xCC7A00
+            - lvgl.label.update:
+                id: lbl_overview_source_primary
+                text: "Source: Grid"
+                text_color: 0xCC7A00
+          else:
+            - if:
+                condition:
+                  lambda: |-
+                    return id(pv1800_work_state).state == "offgrid";
+                then:
+                  - lvgl.label.update:
+                      id: lbl_overview_source_icon
+                      text: "\U000F17DE"
+                      text_color: 0x2E7D32
+                  - lvgl.label.update:
+                      id: lbl_overview_source_primary
+                      text: "Source: Battery"
+                      text_color: 0x2E7D32
+                else:
+                  - lvgl.label.update:
+                      id: lbl_overview_source_icon
+                      text: "\U000F17DE"
+                      text_color: 0x666666
+                  - lvgl.label.update:
+                      id: lbl_overview_source_primary
+                      text: "Source: --"
+                      text_color: 0x666666
+
+      - if:
+          condition:
+            lambda: |-
+              return !id(pv1800_duration).state.empty();
+          then:
+            - lvgl.label.update:
+                id: lbl_overview_source_secondary
+                text: !lambda |-
+                  return id(pv1800_duration).state;
+                text_color: 0x666666
+          else:
+            - lvgl.label.update:
+                id: lbl_overview_source_secondary
+                text: "--"
+                text_color: 0x666666
+
+      - if:
+          condition:
+            lambda: |-
+              return id(battery_time_dynamic_status).state == "Charging";
+          then:
+            - lvgl.label.update:
+                id: lbl_overview_batt_time_icon
+                text: "\U000F140B"
+                text_color: 0x2E7D32
+            - lvgl.label.update:
+                id: lbl_overview_batt_time_primary
+                text: "Time to Full"
+                text_color: 0x2E7D32
+          else:
+            - if:
+                condition:
+                  lambda: |-
+                    return id(battery_time_dynamic_status).state == "Discharging";
+                then:
+                  - lvgl.label.update:
+                      id: lbl_overview_batt_time_icon
+                      text: "\U000F0079"
+                      text_color: 0xCC7A00
+                  - lvgl.label.update:
+                      id: lbl_overview_batt_time_primary
+                      text: "Time to Empty"
+                      text_color: 0xCC7A00
+                else:
+                  - if:
+                      condition:
+                        lambda: |-
+                          return id(battery_time_dynamic_status).state == "Standby";
+                      then:
+                        - lvgl.label.update:
+                            id: lbl_overview_batt_time_icon
+                            text: "\U000F0079"
+                            text_color: 0x666666
+                        - lvgl.label.update:
+                            id: lbl_overview_batt_time_primary
+                            text: "Standby"
+                            text_color: 0x666666
+                      else:
+                        - lvgl.label.update:
+                            id: lbl_overview_batt_time_icon
+                            text: "\U000F0079"
+                            text_color: 0x666666
+                        - lvgl.label.update:
+                            id: lbl_overview_batt_time_primary
+                            text: "--"
+                            text_color: 0x666666
+
+      - if:
+          condition:
+            lambda: |-
+              const auto status = id(battery_time_dynamic_status).state;
+              return (status == "Charging" || status == "Discharging") && !id(battery_time_dynamic_state).state.empty();
+          then:
+            - lvgl.label.update:
+                id: lbl_overview_batt_time_secondary
+                text: !lambda |-
+                  return id(battery_time_dynamic_state).state;
+                text_color: 0x666666
+          else:
+            - lvgl.label.update:
+                id: lbl_overview_batt_time_secondary
+                text: ""
+                text_color: 0x666666
+
+      - component.update: t5_display
+
+  - interval: 10min
+    then:
+      - lambda: |-
+          id(t5_display).request_full_update();
+      - component.update: t5_display

@@ -1,0 +1,120 @@
+script:
+  - id: nav_show_overview
+    mode: restart
+    then:
+      - lvgl.page.show: page_overview
+      - lvgl.label.update:
+          id: footer_overview
+          text_color: black
+      - lvgl.label.update:
+          id: footer_rooms
+          text_color: 0x666666
+          text: "Rooms"
+      - lvgl.label.update:
+          id: footer_weather
+          text_color: 0x666666
+          text: "Weather"
+      - lvgl.label.update:
+          id: footer_power
+          text_color: 0x666666
+          text: "Power"
+      - lvgl.label.update:
+          id: footer_settings
+          text_color: 0x666666
+          text: "\U000F0493"
+
+  - id: nav_show_rooms
+    mode: restart
+    then:
+      - lvgl.page.show: page_rooms
+      - lvgl.label.update:
+          id: footer_overview
+          text_color: 0x666666
+      - lvgl.label.update:
+          id: footer_rooms
+          text_color: black
+          text: "Rooms"
+      - lvgl.label.update:
+          id: footer_weather
+          text_color: 0x666666
+          text: "Weather"
+      - lvgl.label.update:
+          id: footer_power
+          text_color: 0x666666
+          text: "Power"
+      - lvgl.label.update:
+          id: footer_settings
+          text_color: 0x666666
+          text: "\U000F0493"
+
+  - id: nav_show_weather
+    mode: restart
+    then:
+      - lvgl.page.show: page_weather
+      - lvgl.label.update:
+          id: footer_overview
+          text_color: 0x666666
+      - lvgl.label.update:
+          id: footer_rooms
+          text_color: 0x666666
+          text: "Rooms"
+      - lvgl.label.update:
+          id: footer_weather
+          text_color: black
+          text: "Weather"
+      - lvgl.label.update:
+          id: footer_power
+          text_color: 0x666666
+          text: "Power"
+      - lvgl.label.update:
+          id: footer_settings
+          text_color: 0x666666
+          text: "\U000F0493"
+
+  - id: nav_show_power
+    mode: restart
+    then:
+      - lvgl.page.show: page_power
+      - lvgl.label.update:
+          id: footer_overview
+          text_color: 0x666666
+      - lvgl.label.update:
+          id: footer_rooms
+          text_color: 0x666666
+          text: "Rooms"
+      - lvgl.label.update:
+          id: footer_weather
+          text_color: 0x666666
+          text: "Weather"
+      - lvgl.label.update:
+          id: footer_power
+          text_color: black
+          text: "Power"
+      - lvgl.label.update:
+          id: footer_settings
+          text_color: 0x666666
+          text: "\U000F0493"
+
+  - id: nav_show_settings
+    mode: restart
+    then:
+      - lvgl.page.show: page_settings
+      - lvgl.label.update:
+          id: footer_overview
+          text_color: 0x666666
+      - lvgl.label.update:
+          id: footer_rooms
+          text_color: 0x666666
+          text: "Rooms"
+      - lvgl.label.update:
+          id: footer_weather
+          text_color: 0x666666
+          text: "Weather"
+      - lvgl.label.update:
+          id: footer_power
+          text_color: 0x666666
+          text: "Power"
+      - lvgl.label.update:
+          id: footer_settings
+          text_color: black
+          text: "\U000F0493"

@@ -3,9 +3,6 @@
 sensor:
   - platform: lilygo_t5_47_plus
     id: battery_monitor
-    battery_voltage:
-      id: battery_voltage
-      name: "Battery Voltage"
     battery_level:
       id: battery_level
       name: "Battery Level"
@@ -37,15 +34,6 @@ sensor:
   - platform: homeassistant
     id: corridor_humidity
     entity_id: sensor.corridor_temp_humidity
-  - platform: homeassistant
-    id: outdoor_temp
-    entity_id: sensor.outdoor_temp_sensor_temperature
-  - platform: homeassistant
-    id: outdoor_humidity
-    entity_id: sensor.outdoor_temp_sensor_humidity
-  - platform: homeassistant
-    id: outdoor_pressure
-    entity_id: sensor.outdoor_temp_sensor_pressure
 
 text_sensor:
   - platform: homeassistant
@@ -59,3 +47,10 @@ text_sensor:
     id: pv1800_duration
     entity_id: sensor.pv1800_work_state_duration
     attribute: duration_human
+  - platform: homeassistant
+    id: battery_time_dynamic_state
+    entity_id: sensor.battery_time_dynamic_2
+  - platform: homeassistant
+    id: battery_time_dynamic_status
+    entity_id: sensor.battery_time_dynamic_2
+    attribute: status

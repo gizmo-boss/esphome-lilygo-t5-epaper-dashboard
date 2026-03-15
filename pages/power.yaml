@@ -7,15 +7,23 @@ lvgl:
         - label:
             id: lbl_power_title
             align: top_mid
-            y: 140
+            y: 136
             text_font: font_roboto_28
             text_color: black
             text: "Power"
 
         - label:
-            id: lbl_power_hint
+            id: lbl_power_battery_soc
             align: top_mid
-            y: 190
-            text_font: font_mdi_28
+            y: 194
+            text_font: font_roboto_28
             text_color: black
-            text: "\U000F0425"
+            text: "Battery SOC: -- %"
+
+        - label:
+            id: lbl_power_device_battery
+            align: top_mid
+            y: 236
+            text_font: font_roboto_28
+            text_color: black
+            text: "Device Battery: -- %"

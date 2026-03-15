@@ -4,207 +4,303 @@ lvgl:
   pages:
     - id: page_overview
       widgets:
-        # --- Top summary ---
-        - label:
-            id: lbl_weather_state
-            align: top_left
-            x: 40
-            y: 118
-            text_font: font_roboto_28
-            text_color: black
-            text: "Weather: ---"
-
-        - label:
-            id: lbl_home_battery_soc
-            align: top_left
-            x: 40
-            y: 152
-            text_font: font_roboto_28
-            text_color: black
-            text: "Battery SOC: -- %"
-
-        # --- Living room card ---
+        # Left: unified room climate block with line separators.
         - obj:
-            id: card_livingroom
+            id: panel_rooms
             align: top_left
             x: 20
-            y: 182
-            width: 450
-            height: 118
+            y: 120
+            width: 560
+            height: 324
             radius: 8
             border_width: 2
             border_color: 0x444444
             bg_color: 0xF4F4F4
+            scrollable: false
+            scrollbar_mode: "off"
             widgets:
+              - label:
+                  id: lbl_rooms_panel_title
+                  align: top_left
+                  x: 14
+                  y: 10
+                  text_font: font_roboto_28
+                  text_color: black
+                  text: "Climate"
+
+              - obj:
+                  id: rooms_line_1
+                  align: top_left
+                  x: 12
+                  y: 98
+                  width: 536
+                  height: 2
+                  radius: 0
+                  border_width: 0
+                  bg_color: 0x777777
+                  bg_opa: 70%
+
+              - obj:
+                  id: rooms_line_2
+                  align: top_left
+                  x: 12
+                  y: 166
+                  width: 536
+                  height: 2
+                  radius: 0
+                  border_width: 0
+                  bg_color: 0x777777
+                  bg_opa: 70%
+
+              - obj:
+                  id: rooms_line_3
+                  align: top_left
+                  x: 12
+                  y: 234
+                  width: 536
+                  height: 2
+                  radius: 0
+                  border_width: 0
+                  bg_color: 0x777777
+                  bg_opa: 70%
+
               - label:
                   id: icon_livingroom
                   align: top_left
                   x: 14
-                  y: 10
+                  y: 54
                   text_font: font_mdi_36
                   text_color: black
-                  text: "\U000F06A1"
+                  text: "\U000F04B9"
               - label:
                   id: lbl_livingroom_title
                   align: top_left
-                  x: 72
-                  y: 12
+                  x: 62
+                  y: 52
                   text_font: font_roboto_28
                   text_color: black
                   text: "Living Room"
               - label:
                   id: lbl_livingroom_temp
                   align: top_left
-                  x: 72
-                  y: 48
+                  x: 330
+                  y: 54
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "T: --.- C"
               - label:
                   id: lbl_livingroom_humidity
                   align: top_left
-                  x: 220
-                  y: 48
+                  x: 440
+                  y: 54
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "H: --.- %"
 
-        # --- Bedroom card ---
-        - obj:
-            id: card_bedroom
-            align: top_left
-            x: 490
-            y: 182
-            width: 450
-            height: 118
-            radius: 8
-            border_width: 2
-            border_color: 0x444444
-            bg_color: 0xF4F4F4
-            widgets:
               - label:
                   id: icon_bedroom
                   align: top_left
                   x: 14
-                  y: 10
+                  y: 122
                   text_font: font_mdi_36
                   text_color: black
-                  text: "\U000F0826"
+                  text: "\U000F0FD0"
               - label:
                   id: lbl_bedroom_title
                   align: top_left
-                  x: 72
-                  y: 12
+                  x: 62
+                  y: 120
                   text_font: font_roboto_28
                   text_color: black
                   text: "Bedroom"
               - label:
                   id: lbl_bedroom_temp
                   align: top_left
-                  x: 72
-                  y: 48
+                  x: 330
+                  y: 122
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "T: --.- C"
               - label:
                   id: lbl_bedroom_humidity
                   align: top_left
-                  x: 220
-                  y: 48
+                  x: 440
+                  y: 122
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "H: --.- %"
 
-        # --- Bathroom card ---
-        - obj:
-            id: card_bathroom
-            align: top_left
-            x: 20
-            y: 312
-            width: 450
-            height: 118
-            radius: 8
-            border_width: 2
-            border_color: 0x444444
-            bg_color: 0xF4F4F4
-            widgets:
               - label:
                   id: icon_bathroom
                   align: top_left
                   x: 14
-                  y: 10
+                  y: 190
                   text_font: font_mdi_36
                   text_color: black
-                  text: "\U000F04B9"
+                  text: "\U000F1818"
               - label:
                   id: lbl_bathroom_title
                   align: top_left
-                  x: 72
-                  y: 12
+                  x: 62
+                  y: 188
                   text_font: font_roboto_28
                   text_color: black
                   text: "Bathroom"
               - label:
                   id: lbl_bathroom_temp
                   align: top_left
-                  x: 72
-                  y: 48
+                  x: 330
+                  y: 190
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "T: --.- C"
               - label:
                   id: lbl_bathroom_humidity
                   align: top_left
-                  x: 220
-                  y: 48
+                  x: 440
+                  y: 190
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "H: --.- %"
 
-        # --- Corridor card ---
-        - obj:
-            id: card_corridor
-            align: top_left
-            x: 490
-            y: 312
-            width: 450
-            height: 118
-            radius: 8
-            border_width: 2
-            border_color: 0x444444
-            bg_color: 0xF4F4F4
-            widgets:
               - label:
                   id: icon_corridor
                   align: top_left
                   x: 14
-                  y: 10
+                  y: 258
                   text_font: font_mdi_36
                   text_color: black
-                  text: "\U000F02DC"
+                  text: "\U000F0F90"
               - label:
                   id: lbl_corridor_title
                   align: top_left
-                  x: 72
-                  y: 12
+                  x: 62
+                  y: 256
                   text_font: font_roboto_28
                   text_color: black
                   text: "Corridor"
               - label:
                   id: lbl_corridor_temp
                   align: top_left
-                  x: 72
-                  y: 48
+                  x: 330
+                  y: 258
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "T: --.- C"
               - label:
                   id: lbl_corridor_humidity
                   align: top_left
-                  x: 220
-                  y: 48
+                  x: 440
+                  y: 258
                   text_font: font_roboto_22
-                  text_color: black
+                  text_color: 0x333333
                   text: "H: --.- %"
 
+        - obj:
+            id: overview_col_divider
+            align: top_left
+            x: 588
+            y: 120
+            width: 3
+            height: 324
+            radius: 0
+            border_width: 0
+            bg_color: 0x777777
+            bg_opa: 65%
+            scrollable: false
+            scrollbar_mode: "off"
 
+        # Right: power source and battery time.
+        - obj:
+            id: panel_source
+            align: top_left
+            x: 600
+            y: 120
+            width: 340
+            height: 156
+            radius: 8
+            border_width: 2
+            border_color: 0x444444
+            bg_color: 0xF4F4F4
+            scrollable: false
+            scrollbar_mode: "off"
+            widgets:
+              - label:
+                  id: lbl_source_panel_title
+                  align: top_left
+                  x: 14
+                  y: 10
+                  text_font: font_roboto_28
+                  text_color: black
+                  text: "Power Source"
+              - label:
+                  id: lbl_overview_source_icon
+                  align: top_left
+                  x: 14
+                  y: 50
+                  text_font: font_mdi_36
+                  text_color: 0x666666
+                  text: "\U000F17DE"
+              - label:
+                  id: lbl_overview_source_primary
+                  align: top_left
+                  x: 68
+                  y: 54
+                  text_font: font_roboto_28
+                  text_color: 0x666666
+                  text: "Source: --"
+              - label:
+                  id: lbl_overview_source_secondary
+                  align: top_left
+                  x: 68
+                  y: 92
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: "--"
+
+        - obj:
+            id: panel_batt_time
+            align: top_left
+            x: 600
+            y: 288
+            width: 340
+            height: 156
+            radius: 8
+            border_width: 2
+            border_color: 0x444444
+            bg_color: 0xF4F4F4
+            scrollable: false
+            scrollbar_mode: "off"
+            widgets:
+              - label:
+                  id: lbl_batt_time_panel_title
+                  align: top_left
+                  x: 14
+                  y: 10
+                  text_font: font_roboto_28
+                  text_color: black
+                  text: "Battery Time"
+              - label:
+                  id: lbl_overview_batt_time_icon
+                  align: top_left
+                  x: 14
+                  y: 50
+                  text_font: font_mdi_36
+                  text_color: 0x666666
+                  text: "\U000F0079"
+              - label:
+                  id: lbl_overview_batt_time_primary
+                  align: top_left
+                  x: 68
+                  y: 54
+                  text_font: font_roboto_28
+                  text_color: 0x666666
+                  text: "--"
+              - label:
+                  id: lbl_overview_batt_time_secondary
+                  align: top_left
+                  x: 68
+                  y: 92
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: ""
