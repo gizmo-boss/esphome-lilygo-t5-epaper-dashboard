@@ -1,0 +1,33 @@
+# Centralized font definitions.
+# Material Design Icons (MDI) + Roboto.
+
+font:
+  - file: "gfonts://Roboto@400"
+    id: font_roboto_22
+    size: 22
+
+  - file: "gfonts://Roboto@500"
+    id: font_roboto_28
+    size: 28
+
+  - file: "gfonts://Roboto@500"
+    id: font_roboto_34
+    size: 34
+
+  - file: "gfonts://Roboto@800"
+    id: font_roboto_44
+    size: 64
+
+  - file: "gfonts://Roboto@700"
+    id: font_clock_80
+    size: 80
+
+  - file: "fonts/materialdesignicons-webfont.ttf"
+    id: font_mdi_28
+    size: 28
+    glyphs: !include glyphs.yaml
+
+  - file: "fonts/materialdesignicons-webfont.ttf"
+    id: font_mdi_36
+    size: 36
+    glyphs: !include glyphs.yaml

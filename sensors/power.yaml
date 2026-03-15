@@ -1,0 +1,8 @@
+# Sensors for Power page widgets.
+# Add energy and power entities here.
+
+# sensor:
+#   - platform: homeassistant
+#     id: total_power
+#     entity_id: sensor.total_power
+#     internal: true

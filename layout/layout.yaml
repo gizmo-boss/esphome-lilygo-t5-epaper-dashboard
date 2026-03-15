@@ -1,0 +1,26 @@
+# Common layout styles and reusable blocks for pages (header/footer containers).
+# Include this file from your main config when you are ready to split `run.yaml`.
+
+lvgl:
+  style_definitions:
+    - id: style_page_bg
+      bg_color: white
+      border_width: 0
+      radius: 0
+      pad_all: 0
+
+    - id: style_header
+      bg_color: 0xF5F5F5
+      border_width: 0
+      pad_left: 16
+      pad_right: 16
+      pad_top: 10
+      pad_bottom: 10
+
+    - id: style_footer
+      bg_color: 0xF0F0F0
+      border_width: 0
+      pad_left: 16
+      pad_right: 16
+      pad_top: 8
+      pad_bottom: 8

@@ -1,0 +1,61 @@
+# Sensors used by the Overview page.
+
+sensor:
+  - platform: lilygo_t5_47_plus
+    id: battery_monitor
+    battery_voltage:
+      id: battery_voltage
+      name: "Battery Voltage"
+    battery_level:
+      id: battery_level
+      name: "Battery Level"
+    update_interval: 60s
+  - platform: homeassistant
+    id: ha_battery_soc
+    entity_id: sensor.40517480283_battery_soc
+  - platform: homeassistant
+    id: livingroom_temp
+    entity_id: sensor.livingroom_temp_temperature
+  - platform: homeassistant
+    id: livingroom_humidity
+    entity_id: sensor.livingroom_temp_humidity
+  - platform: homeassistant
+    id: bedroom_temp
+    entity_id: sensor.bedroom_temp_temperature
+  - platform: homeassistant
+    id: bedroom_humidity
+    entity_id: sensor.bedroom_temp_humidity
+  - platform: homeassistant
+    id: bathroom_temp
+    entity_id: sensor.bathroom_temp_temperature
+  - platform: homeassistant
+    id: bathroom_humidity
+    entity_id: sensor.bathroom_temp_humidity
+  - platform: homeassistant
+    id: corridor_temp
+    entity_id: sensor.corridor_temp_temperature
+  - platform: homeassistant
+    id: corridor_humidity
+    entity_id: sensor.corridor_temp_humidity
+  - platform: homeassistant
+    id: outdoor_temp
+    entity_id: sensor.outdoor_temp_sensor_temperature
+  - platform: homeassistant
+    id: outdoor_humidity
+    entity_id: sensor.outdoor_temp_sensor_humidity
+  - platform: homeassistant
+    id: outdoor_pressure
+    entity_id: sensor.outdoor_temp_sensor_pressure
+
+text_sensor:
+  - platform: homeassistant
+    id: weather_forecast_home
+    entity_id: weather.forecast_home
+  - platform: homeassistant
+    id: pv1800_work_state
+    entity_id: sensor.pv1800_work_state_duration
+    attribute: current_state
+  - platform: homeassistant
+    id: pv1800_duration
+    entity_id: sensor.pv1800_work_state_duration
+    attribute: duration_human

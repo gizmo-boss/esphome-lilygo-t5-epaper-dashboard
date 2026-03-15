@@ -1,0 +1,95 @@
+substitutions:
+  esp_name: "lilygo-t5-sdl-preview"
+  friendly_name: "LilyGo T5 SDL Preview"
+
+packages:
+  layout_base: !include layout/layout.yaml
+  layout_header: !include layout/header.yaml
+  fonts_base: !include fonts/fonts.yaml
+  page_overview: !include pages/overview.yaml
+  page_rooms: !include pages/rooms.yaml
+  page_power: !include pages/power.yaml
+  widget_footer: !include widgets/footer.yaml
+  widget_boot_screen: !include widgets/boot_screen.yaml
+  widget_settings_panel: !include widgets/settings_panel.yaml
+
+esphome:
+  name: ${esp_name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      - lvgl.page.show: page_overview
+      - component.update: sdl_display
+
+host:
+  mac_address: "02:00:00:00:54:35"
+
+logger:
+
+# NOTE: Keep API disabled for host preview to avoid extra libsodium dependency.
+# api:
+
+
+time:
+  - platform: host
+    id: host_time
+
+display:
+  - platform: sdl
+    id: sdl_display
+    dimensions:
+      width: 960
+      height: 540
+    update_interval: never
+    window_options:
+      resizable: true
+      always_on_top: false
+
+touchscreen:
+  - platform: sdl
+    id: sdl_touch
+    display: sdl_display
+    on_touch:
+      - logger.log:
+          format: "SDL touch x=%d y=%d"
+          args: [touch.x, touch.y]
+
+lvgl:
+  bg_color: white
+  displays:
+    - sdl_display
+  touchscreens:
+    - touchscreen_id: sdl_touch
+
+interval:
+  - interval: 1s
+    then:
+      - if:
+          condition:
+            lambda: |-
+              return id(host_time).now().is_valid();
+          then:
+            - lvgl.label.update:
+                id: lbl_header_time
+                text: !lambda |-
+                  return id(host_time).now().strftime("%H:%M");
+            - lvgl.label.update:
+                id: lbl_date
+                text: !lambda |-
+                  return id(host_time).now().strftime("%a %d %b %Y");
+          else:
+            - lvgl.label.update:
+                id: lbl_header_time
+                text: "--:--"
+            - lvgl.label.update:
+                id: lbl_date
+                text: "Waiting for host time..."
+      - lvgl.label.update:
+          id: lbl_header_wifi_icon
+          text: "\U000F05A9"
+      - lvgl.label.update:
+          id: lbl_header_battery_pct
+          text: "92%"
+      - component.update: sdl_display
+

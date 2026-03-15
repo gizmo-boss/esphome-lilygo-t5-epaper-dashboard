@@ -1,0 +1,9 @@
+# Reusable header widget snippet.
+
+# Example widget list fragment:
+# - obj:
+#     id: widget_header
+#     align: top_mid
+#     width: 100%
+#     height: 48
+#     styles: [style_header]

@@ -1,0 +1,21 @@
+# Rooms page.
+
+lvgl:
+  pages:
+    - id: page_rooms
+      widgets:
+        - label:
+            id: lbl_rooms_title
+            align: top_mid
+            y: 140
+            text_font: font_roboto_28
+            text_color: black
+            text: "Rooms"
+
+        - label:
+            id: lbl_rooms_hint
+            align: top_mid
+            y: 190
+            text_font: font_mdi_28
+            text_color: black
+            text: "\U000F04B9"

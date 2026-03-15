@@ -1,0 +1,16 @@
+# Icon glyph set for Material Design Icons.
+# Keep only icons that you use to reduce firmware size.
+# Names are in comments for readability.
+
+- "\U000F02DC"  # mdi-home
+- "\U000F04B9"  # mdi-door-open
+- "\U000F0425"  # mdi-power
+- "\U000F0493"  # mdi-cog
+- "\U000F06A1"  # mdi-home-outline
+- "\U000F140B"  # mdi-lightning-bolt
+- "\U000F0079"  # mdi-battery
+- "\U000F058D"  # mdi-wifi
+- "\U000F07D0"  # mdi-home-assistant
+- "\U000F05AA"  # mdi-wifi-off
+- "\U000F05A9"  # mdi-wifi
+- "\U000F0826"  # mdi-home-variant-outline
