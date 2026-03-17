@@ -19,21 +19,72 @@ lvgl:
             scrollable: false
             scrollbar_mode: "off"
             widgets:
-              - label:
-                  id: lbl_rooms_panel_title
+              - obj:
+                  id: panel_rooms_title_bg
                   align: top_left
-                  x: 14
-                  y: 10
-                  text_font: font_roboto_28
-                  text_color: black
-                  text: "Climate"
+                  x: -14
+                  y: -14
+                  width: 36
+                  height: 324
+                  radius: 8
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - obj:
+                  id: panel_rooms_title_bg_right
+                  align: top_left
+                  x: -6
+                  y: -14
+                  width: 28
+                  height: 324
+                  radius: 0
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - canvas:
+                  id: lbl_climate_panel_title
+                  align: left_mid
+                  x: -7
+                  y: 60
+                  width: 160
+                  height: 36
+                  transparent: true
+                  transform_angle: 270
+                  transform_pivot_x: 0
+                  transform_pivot_y: 0
+                  on_boot:
+                    then:
+                      - lvgl.canvas.draw_text:
+                          id: lbl_climate_panel_title
+                          x: 0
+                          y: 0
+                          text: "CLIMATE"
+                          max_width: 160
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+                      - lvgl.canvas.draw_text:
+                          id: lbl_climate_panel_title
+                          x: 1
+                          y: 0
+                          text: "CLIMATE"
+                          max_width: 160
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
 
               - obj:
                   id: rooms_line_1
                   align: top_left
-                  x: 12
+                  x: 26
                   y: 98
-                  width: 536
+                  width: 522
                   height: 2
                   radius: 0
                   border_width: 0
@@ -43,9 +94,9 @@ lvgl:
               - obj:
                   id: rooms_line_2
                   align: top_left
-                  x: 12
+                  x: 26
                   y: 166
-                  width: 536
+                  width: 522
                   height: 2
                   radius: 0
                   border_width: 0
@@ -55,9 +106,9 @@ lvgl:
               - obj:
                   id: rooms_line_3
                   align: top_left
-                  x: 12
+                  x: 26
                   y: 234
-                  width: 536
+                  width: 522
                   height: 2
                   radius: 0
                   border_width: 0
@@ -67,7 +118,7 @@ lvgl:
               - label:
                   id: icon_livingroom
                   align: top_left
-                  x: 14
+                  x: 32
                   y: 54
                   text_font: font_mdi_36
                   text_color: black
@@ -75,7 +126,7 @@ lvgl:
               - label:
                   id: lbl_livingroom_title
                   align: top_left
-                  x: 62
+                  x: 80
                   y: 52
                   text_font: font_roboto_28
                   text_color: black
@@ -83,7 +134,7 @@ lvgl:
               - label:
                   id: lbl_livingroom_temp
                   align: top_left
-                  x: 330
+                  x: 348
                   y: 54
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -91,7 +142,7 @@ lvgl:
               - label:
                   id: lbl_livingroom_humidity
                   align: top_left
-                  x: 440
+                  x: 458
                   y: 54
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -100,7 +151,7 @@ lvgl:
               - label:
                   id: icon_bedroom
                   align: top_left
-                  x: 14
+                  x: 32
                   y: 122
                   text_font: font_mdi_36
                   text_color: black
@@ -108,7 +159,7 @@ lvgl:
               - label:
                   id: lbl_bedroom_title
                   align: top_left
-                  x: 62
+                  x: 80
                   y: 120
                   text_font: font_roboto_28
                   text_color: black
@@ -116,7 +167,7 @@ lvgl:
               - label:
                   id: lbl_bedroom_temp
                   align: top_left
-                  x: 330
+                  x: 348
                   y: 122
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -124,7 +175,7 @@ lvgl:
               - label:
                   id: lbl_bedroom_humidity
                   align: top_left
-                  x: 440
+                  x: 458
                   y: 122
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -133,7 +184,7 @@ lvgl:
               - label:
                   id: icon_bathroom
                   align: top_left
-                  x: 14
+                  x: 32
                   y: 190
                   text_font: font_mdi_36
                   text_color: black
@@ -141,7 +192,7 @@ lvgl:
               - label:
                   id: lbl_bathroom_title
                   align: top_left
-                  x: 62
+                  x: 80
                   y: 188
                   text_font: font_roboto_28
                   text_color: black
@@ -149,7 +200,7 @@ lvgl:
               - label:
                   id: lbl_bathroom_temp
                   align: top_left
-                  x: 330
+                  x: 348
                   y: 190
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -157,7 +208,7 @@ lvgl:
               - label:
                   id: lbl_bathroom_humidity
                   align: top_left
-                  x: 440
+                  x: 458
                   y: 190
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -166,7 +217,7 @@ lvgl:
               - label:
                   id: icon_corridor
                   align: top_left
-                  x: 14
+                  x: 32
                   y: 258
                   text_font: font_mdi_36
                   text_color: black
@@ -174,7 +225,7 @@ lvgl:
               - label:
                   id: lbl_corridor_title
                   align: top_left
-                  x: 62
+                  x: 80
                   y: 256
                   text_font: font_roboto_28
                   text_color: black
@@ -182,7 +233,7 @@ lvgl:
               - label:
                   id: lbl_corridor_temp
                   align: top_left
-                  x: 330
+                  x: 348
                   y: 258
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -190,7 +241,7 @@ lvgl:
               - label:
                   id: lbl_corridor_humidity
                   align: top_left
-                  x: 440
+                  x: 458
                   y: 258
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -225,10 +276,70 @@ lvgl:
             scrollable: false
             scrollbar_mode: "off"
             widgets:
+              - obj:
+                  id: panel_source_title_bg
+                  align: top_left
+                  x: -14
+                  y: -14
+                  width: 36
+                  height: 162
+                  radius: 8
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - obj:
+                  id: panel_source_title_bg_right
+                  align: top_left
+                  x: -6
+                  y: -14
+                  width: 28
+                  height: 162
+                  radius: 0
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - canvas:
+                  id: lbl_power_panel_title
+                  align: left_mid
+                  x: -7
+                  y: 60
+                  width: 140
+                  height: 36
+                  transparent: true
+                  transform_angle: 270
+                  transform_pivot_x: 0
+                  transform_pivot_y: 0
+                  on_boot:
+                    then:
+                      - lvgl.canvas.draw_text:
+                          id: lbl_power_panel_title
+                          x: 0
+                          y: 0
+                          text: "POWER"
+                          max_width: 140
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+                      - lvgl.canvas.draw_text:
+                          id: lbl_power_panel_title
+                          x: 1
+                          y: 0
+                          text: "POWER"
+                          max_width: 140
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+
               - label:
                   id: lbl_overview_source_icon
                   align: top_left
-                  x: 14
+                  x: 32
                   y: 10
                   text_font: font_mdi_36
                   text_color: 0x666666
@@ -236,7 +347,7 @@ lvgl:
               - label:
                   id: lbl_overview_source_primary
                   align: top_left
-                  x: 68
+                  x: 86
                   y: 14
                   text_font: font_roboto_28
                   text_color: 0x666666
@@ -244,7 +355,7 @@ lvgl:
               - label:
                   id: lbl_overview_source_secondary
                   align: top_left
-                  x: 68
+                  x: 86
                   y: 52
                   text_font: font_roboto_22
                   text_color: 0x666666
@@ -253,7 +364,7 @@ lvgl:
               - label:
                   id: lbl_overview_batt_time_icon
                   align: top_left
-                  x: 14
+                  x: 32
                   y: 96
                   text_font: font_mdi_36
                   text_color: 0x666666
@@ -261,7 +372,7 @@ lvgl:
               - label:
                   id: lbl_overview_batt_time_primary
                   align: top_left
-                  x: 68
+                  x: 86
                   y: 100
                   text_font: font_roboto_28
                   text_color: 0x666666
@@ -269,7 +380,7 @@ lvgl:
               - label:
                   id: lbl_overview_batt_time_secondary
                   align: top_left
-                  x: 68
+                  x: 86
                   y: 138
                   text_font: font_roboto_22
                   text_color: 0x666666
@@ -290,19 +401,72 @@ lvgl:
             scrollable: false
             scrollbar_mode: "off"
             widgets:
-              - label:
-                  id: lbl_temperature_panel_title
+              - obj:
+                  id: panel_outdoor_title_bg
                   align: top_left
-                  x: 14
-                  y: 10
-                  text_font: font_roboto_28
-                  text_color: black
-                  text: "Outdoor"
+                  x: -14
+                  y: -14
+                  width: 36
+                  height: 154
+                  radius: 8
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - obj:
+                  id: panel_outdoor_title_bg_right
+                  align: top_left
+                  x: -6
+                  y: -14
+                  width: 28
+                  height: 154
+                  radius: 0
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+    
+
+              - canvas:
+                  id: lbl_temperature_panel_title
+                  align: left_mid
+                  x: -7
+                  y: 72
+                  width: 140
+                  height: 36
+                  transparent: true
+                  transform_angle: 270
+                  transform_pivot_x: 0
+                  transform_pivot_y: 0
+                  on_boot:
+                    then:
+                      - lvgl.canvas.draw_text:
+                          id: lbl_temperature_panel_title
+                          x: 0
+                          y: 0
+                          text: "OUTDOOR"
+                          max_width: 140
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+                      - lvgl.canvas.draw_text:
+                          id: lbl_temperature_panel_title
+                          x: 1
+                          y: 0
+                          text: "OUTDOOR"
+                          max_width: 140
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
 
               - label:
                   id: lbl_overview_outdoor_temp_icon
                   align: top_left
-                  x: 14
+                  x: 32
                   y: 60
                   text_font: font_mdi_36
                   text_color: 0x666666
@@ -310,7 +474,7 @@ lvgl:
               - label:
                   id: lbl_overview_outdoor_temp_title
                   align: top_left
-                  x: 68
+                  x: 86
                   y: 64
                   text_font: font_roboto_22
                   text_color: 0x666666
@@ -318,7 +482,7 @@ lvgl:
               - label:
                   id: lbl_overview_outdoor_temp_primary
                   align: top_left
-                  x: 68
+                  x: 86
                   y: 64
                   text_font: font_roboto_44
                   text_color: 0x666666
@@ -326,7 +490,7 @@ lvgl:
               - label:
                   id: lbl_overview_outdoor_temp_unit
                   align: top_left
-                  x: 188
+                  x: 206
                   y: 66
                   text_font: font_mdi_36
                   text_color: 0x666666
