@@ -34,6 +34,9 @@ sensor:
   - platform: homeassistant
     id: corridor_humidity
     entity_id: sensor.corridor_temp_humidity
+  - platform: homeassistant
+    id: outdoor_temp_sensor_temperature
+    entity_id: sensor.outdoor_temp_sensor_temperature
 
 text_sensor:
   - platform: homeassistant

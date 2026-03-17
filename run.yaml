@@ -1,6 +1,7 @@
 substitutions:
   esp_name: "lilygo-t5-epaper"
   friendly_name: "LilyGo T5 ePaper"
+  display_id: "t5_display"
 
 packages:
   layout_base: !include layout/layout.yaml
@@ -24,7 +25,7 @@ esphome:
     priority: -100
     then:
       - script.execute: nav_show_overview
-      - component.update: t5_display
+      - component.update: ${display_id}
   platformio_options:
     board_build.f_flash: 80000000L
     board_build.flash_mode: qio
@@ -101,6 +102,14 @@ lvgl:
   touchscreens:
     - touchscreen_id: t5_touch
 
+script:
+  - id: display_refresh
+    mode: queued
+    then:
+      - lambda: |-
+          id(${display_id}).request_full_update();
+      - component.update: ${display_id}
+
 touchscreen:
   platform: lilygo_t5_47_plus
   id: t5_touch
@@ -126,8 +135,8 @@ binary_sensor:
     on_press:
       then:
         - lambda: |-
-            id(t5_display).request_full_update();
-        - component.update: t5_display
+            id(${display_id}).request_full_update();
+        - component.update: ${display_id}
 
 # deep_sleep disabled while validating HA sync and display updates.
 # deep_sleep:

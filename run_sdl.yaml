@@ -1,6 +1,7 @@
 substitutions:
   esp_name: "lilygo-t5-sdl-preview"
   friendly_name: "LilyGo T5 SDL Preview"
+  display_id: "sdl_display"
 
 packages:
   layout_base: !include layout/layout.yaml
@@ -23,7 +24,7 @@ esphome:
     priority: -100
     then:
       - script.execute: nav_show_overview
-      - component.update: sdl_display
+      - component.update: ${display_id}
 
 host:
   mac_address: "02:00:00:00:54:35"
@@ -64,5 +65,11 @@ lvgl:
     - sdl_display
   touchscreens:
     - touchscreen_id: sdl_touch
+
+script:
+  - id: display_refresh
+    mode: queued
+    then:
+      - component.update: ${display_id}
 
 

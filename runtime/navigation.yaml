@@ -29,9 +29,7 @@ script:
           text_color: 0x666666
           bg_opa: 0%
           text: "\U000F0493"
-      - lambda: |-
-          id(t5_display).request_full_update();
-      - component.update: t5_display
+      - script.execute: display_refresh
 
   - id: nav_show_rooms
     mode: restart
@@ -63,9 +61,7 @@ script:
           text_color: 0x666666
           bg_opa: 0%
           text: "\U000F0493"
-      - lambda: |-
-          id(t5_display).request_full_update();
-      - component.update: t5_display
+      - script.execute: display_refresh
 
   - id: nav_show_weather
     mode: restart
@@ -97,9 +93,7 @@ script:
           text_color: 0x666666
           bg_opa: 0%
           text: "\U000F0493"
-      - lambda: |-
-          id(t5_display).request_full_update();
-      - component.update: t5_display
+      - script.execute: display_refresh
 
   - id: nav_show_power
     mode: restart
@@ -131,9 +125,7 @@ script:
           text_color: 0x666666
           bg_opa: 0%
           text: "\U000F0493"
-      - lambda: |-
-          id(t5_display).request_full_update();
-      - component.update: t5_display
+      - script.execute: display_refresh
 
   - id: nav_show_settings
     mode: restart
@@ -165,6 +157,4 @@ script:
           text_color: black
           bg_opa: 100%
           text: "\U000F0493"
-      - lambda: |-
-          id(t5_display).request_full_update();
-      - component.update: t5_display
+      - script.execute: display_refresh
