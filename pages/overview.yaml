@@ -159,7 +159,7 @@ lvgl:
                   y: 19
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "--.-"
+                  text: "23.5"
               - label:
                   id: lbl_livingroom_temp_unit
                   align: top_left
@@ -183,7 +183,7 @@ lvgl:
                   y: 19
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "--.- %"
+                  text: "50.4 %"
 
               - obj:
                   id: box_bedroom_icon
@@ -648,7 +648,7 @@ lvgl:
                   id: lbl_overview_outdoor_humidity_icon
                   align: top_left
                   x: 32
-                  y: 86
+                  y: 56
                   text_font: font_mdi_36
                   text_color: 0x666666
                   text: "\U000F058E"
@@ -656,7 +656,24 @@ lvgl:
                   id: lbl_overview_outdoor_humidity
                   align: top_left
                   x: 86
-                  y: 90
+                  y: 60
                   text_font: font_roboto_28
                   text_color: 0x666666
                   text: "--.- %"
+
+              - label:
+                  id: lbl_overview_outdoor_pressure_icon
+                  align: top_left
+                  x: 38
+                  y: 96
+                  text_font: font_mdi_28
+                  text_color: 0x666666
+                  text: "\U000F029A"
+              - label:
+                  id: lbl_overview_outdoor_pressure
+                  align: top_left
+                  x: 86
+                  y: 100
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: "---- hPa"

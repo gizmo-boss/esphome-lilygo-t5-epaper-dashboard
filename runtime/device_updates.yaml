@@ -228,6 +228,20 @@ interval:
             - lvgl.label.update:
                 id: lbl_overview_outdoor_humidity
                 text: "--.- %"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(outdoor_temp_sensor_pressure).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_overview_outdoor_pressure
+                text:
+                  format: "%.0f hPa"
+                  args: [ id(outdoor_temp_sensor_pressure).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_overview_outdoor_pressure
+                text: "---- hPa"
 
       - if:
           condition:
