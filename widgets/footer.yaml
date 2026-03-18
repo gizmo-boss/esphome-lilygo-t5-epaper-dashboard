@@ -32,7 +32,7 @@ lvgl:
                   - label:
                       id: footer_overview
                       align: center
-                      clickable: true
+                      clickable: false
                       text_font: font_mdi_36
                       text_color: black
                       bg_color: 0xD0D0D0
@@ -43,9 +43,6 @@ lvgl:
                       pad_top: 6
                       pad_bottom: 6
                       text: "\U000F0826"
-                      on_click:
-                        then:
-                          - script.execute: nav_show_overview
 
             - obj:
                 id: nav_touch_rooms
@@ -66,7 +63,7 @@ lvgl:
                   - label:
                       id: footer_rooms
                       align: center
-                      clickable: true
+                      clickable: false
                       text_font: font_roboto_28
                       text_color: 0x666666
                       bg_color: 0xD0D0D0
@@ -77,9 +74,6 @@ lvgl:
                       pad_top: 6
                       pad_bottom: 6
                       text: "Rooms"
-                      on_click:
-                        then:
-                          - script.execute: nav_show_rooms
 
             - obj:
                 id: nav_touch_weather
@@ -100,7 +94,7 @@ lvgl:
                   - label:
                       id: footer_weather
                       align: center
-                      clickable: true
+                      clickable: false
                       text_font: font_roboto_28
                       text_color: 0x666666
                       bg_color: 0xD0D0D0
@@ -111,9 +105,6 @@ lvgl:
                       pad_top: 6
                       pad_bottom: 6
                       text: "Weather"
-                      on_click:
-                        then:
-                          - script.execute: nav_show_weather
 
             - obj:
                 id: nav_touch_power
@@ -134,7 +125,7 @@ lvgl:
                   - label:
                       id: footer_power
                       align: center
-                      clickable: true
+                      clickable: false
                       text_font: font_roboto_28
                       text_color: 0x666666
                       bg_color: 0xD0D0D0
@@ -145,9 +136,6 @@ lvgl:
                       pad_top: 6
                       pad_bottom: 6
                       text: "Power"
-                      on_click:
-                        then:
-                          - script.execute: nav_show_power
 
             - obj:
                 id: nav_touch_settings
@@ -168,7 +156,7 @@ lvgl:
                   - label:
                       id: footer_settings
                       align: center
-                      clickable: true
+                      clickable: false
                       text_font: font_mdi_36
                       text_color: 0x666666
                       bg_color: 0xD0D0D0
@@ -179,9 +167,6 @@ lvgl:
                       pad_top: 6
                       pad_bottom: 6
                       text: "\U000F0493"
-                      on_click:
-                        then:
-                          - script.execute: nav_show_settings
 
             - obj:
                 id: footer_separator

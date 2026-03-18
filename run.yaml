@@ -108,6 +108,7 @@ script:
     then:
       - lambda: |-
           id(${display_id}).request_full_update();
+      - delay: 200ms
       - component.update: ${display_id}
 
 touchscreen:
