@@ -32,7 +32,7 @@ esphome:
     board_build.flash_mode: qio
     board_build.psram_type: opi
     board_build.arduino.memory_type: qio_opi
-    board_build.arduino.loopTaskStackSize: 65536
+    board_build.arduino.loopTaskStackSize: 32768
     build_flags:  # the first three defines are required for the screen library to function.
       - "-DBOARD_HAS_PSRAM" #OK
       - "-DARDUINO_USB_MODE=1" #OK
@@ -43,6 +43,8 @@ esp32:
   board: esp32-s3-devkitc-1
   framework:
     type: arduino
+    advanced:
+      loop_task_stack_size: 32768
   variant: esp32s3
   flash_size: 16MB
 

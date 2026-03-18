@@ -81,12 +81,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_grid_phase_a_power_value
                 text:
-                  format: "%.1f W"
+                  format: "%.3f W"
                   args: [ id(grid_phase_a_power).state ]
           else:
             - lvgl.label.update:
                 id: lbl_grid_phase_a_power_value
-                text: "---.- W"
+                text: "---.--- W"
       - if:
           condition:
             lambda: |-
@@ -406,6 +406,8 @@ interval:
                 text: ""
                 text_color: 0x666666
 
+  - interval: 60s
+    then:
       - component.update: ${display_id}
 
   - interval: 10min
