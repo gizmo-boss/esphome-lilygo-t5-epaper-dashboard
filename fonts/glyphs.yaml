@@ -21,3 +21,4 @@
 - "\U000F17DE"  # requested source non-grid icon
 - "\U000F050F"  # requested outdoor temperature icon
 - "\U000F0504"  # requested celsius unit icon
+- "\U000F058E"  # mdi-water-percent (outdoor humidity)

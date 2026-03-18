@@ -37,6 +37,9 @@ sensor:
   - platform: homeassistant
     id: outdoor_temp_sensor_temperature
     entity_id: sensor.outdoor_temp_sensor_temperature
+  - platform: homeassistant
+    id: outdoor_temp_sensor_humidity
+    entity_id: sensor.outdoor_temp_sensor_humidity
 
 text_sensor:
   - platform: homeassistant
