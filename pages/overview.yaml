@@ -350,7 +350,7 @@ lvgl:
                   id: lbl_corridor_title
                   align: top_left
                   x: 92
-                  y: 249
+                  y: 255
                   text_font: font_roboto_28
                   text_color: black
                   text: "Corridor"
