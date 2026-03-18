@@ -1,0 +1,15 @@
+# Sensors used by the Power page.
+
+sensor:
+  - platform: homeassistant
+    id: grid_phase_a_power
+    entity_id: sensor.apartment_power_input_phase_a_power
+  - platform: homeassistant
+    id: grid_phase_a_voltage
+    entity_id: sensor.apartment_power_input_phase_a_voltage
+  - platform: homeassistant
+    id: battery_power
+    entity_id: sensor.40517480283_battery_power
+  - platform: homeassistant
+    id: battery_energy_remaining
+    entity_id: sensor.battery_energy_remaining_2

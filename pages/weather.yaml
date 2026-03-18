@@ -3,6 +3,8 @@
 lvgl:
   pages:
     - id: page_weather
+      scrollable: false
+      scrollbar_mode: "off"
       widgets:
         - label:
             id: lbl_weather_title

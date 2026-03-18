@@ -65,28 +65,70 @@ interval:
               return !isnan(id(ha_battery_soc).state);
           then:
             - lvgl.label.update:
-                id: lbl_power_battery_soc
+                id: lbl_power_batt_soc_value
                 text:
-                  format: "Battery SOC: %.0f %%"
+                  format: "%.0f %%"
                   args: [ id(ha_battery_soc).state ]
           else:
             - lvgl.label.update:
-                id: lbl_power_battery_soc
-                text: "Battery SOC: -- %"
+                id: lbl_power_batt_soc_value
+                text: "-- %"
       - if:
           condition:
             lambda: |-
-              return !isnan(id(battery_level).state);
+              return !isnan(id(grid_phase_a_power).state);
           then:
             - lvgl.label.update:
-                id: lbl_power_device_battery
+                id: lbl_grid_phase_a_power_value
                 text:
-                  format: "Device Battery: %.0f %%"
-                  args: [ id(battery_level).state ]
+                  format: "%.1f W"
+                  args: [ id(grid_phase_a_power).state ]
           else:
             - lvgl.label.update:
-                id: lbl_power_device_battery
-                text: "Device Battery: -- %"
+                id: lbl_grid_phase_a_power_value
+                text: "---.- W"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(grid_phase_a_voltage).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_grid_phase_a_voltage_value
+                text:
+                  format: "%.1f V"
+                  args: [ id(grid_phase_a_voltage).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_grid_phase_a_voltage_value
+                text: "---.- V"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(battery_power).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_power_batt_power_value
+                text:
+                  format: "%.1f W"
+                  args: [ id(battery_power).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_power_batt_power_value
+                text: "---.- W"
+      - if:
+          condition:
+            lambda: |-
+              return !isnan(id(battery_energy_remaining).state);
+          then:
+            - lvgl.label.update:
+                id: lbl_power_batt_energy_value
+                text:
+                  format: "%.2f kWh"
+                  args: [ id(battery_energy_remaining).state ]
+          else:
+            - lvgl.label.update:
+                id: lbl_power_batt_energy_value
+                text: "---.- kWh"
       - if:
           condition:
             lambda: |-

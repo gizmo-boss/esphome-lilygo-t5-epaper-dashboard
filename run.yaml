@@ -12,6 +12,7 @@ packages:
   page_weather: !include pages/weather.yaml
   page_power: !include pages/power.yaml
   sensors_overview: !include sensors/overview.yaml
+  sensors_power: !include sensors/power.yaml
   widget_footer: !include widgets/footer.yaml
   widget_boot_screen: !include widgets/boot_screen.yaml
   widget_settings_panel: !include widgets/settings_panel.yaml
@@ -31,6 +32,7 @@ esphome:
     board_build.flash_mode: qio
     board_build.psram_type: opi
     board_build.arduino.memory_type: qio_opi
+    board_build.arduino.loopTaskStackSize: 65536
     build_flags:  # the first three defines are required for the screen library to function.
       - "-DBOARD_HAS_PSRAM" #OK
       - "-DARDUINO_USB_MODE=1" #OK
