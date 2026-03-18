@@ -23,3 +23,18 @@
 - "\U000F0504"  # requested celsius unit icon
 - "\U000F058E"  # mdi-water-percent (outdoor humidity)
 - "\U000F029A"  # mdi-gauge (outdoor pressure)
+- "\U000F0590"  # mdi-weather-cloudy
+- "\U000F0591"  # mdi-weather-fog
+- "\U000F0592"  # mdi-weather-hail
+- "\U000F0593"  # mdi-weather-lightning
+- "\U000F0594"  # mdi-weather-night
+- "\U000F0595"  # mdi-weather-partly-cloudy
+- "\U000F0596"  # mdi-weather-pouring
+- "\U000F0597"  # mdi-weather-rainy
+- "\U000F0598"  # mdi-weather-snowy
+- "\U000F0599"  # mdi-weather-sunny
+- "\U000F059D"  # mdi-weather-windy
+- "\U000F059E"  # mdi-weather-windy-variant
+- "\U000F067E"  # mdi-weather-lightning-rainy
+- "\U000F067F"  # mdi-weather-snowy-rainy
+- "\U000F0026"  # mdi-alert-circle (fallback for exceptional)
