@@ -83,7 +83,7 @@ lvgl:
                   id: rooms_line_1
                   align: top_left
                   x: 26
-                  y: 81
+                  y: 71
                   width: 522
                   height: 2
                   radius: 0
@@ -95,7 +95,7 @@ lvgl:
                   id: rooms_line_2
                   align: top_left
                   x: 26
-                  y: 162
+                  y: 152
                   width: 522
                   height: 2
                   radius: 0
@@ -107,7 +107,7 @@ lvgl:
                   id: rooms_line_3
                   align: top_left
                   x: 26
-                  y: 243
+                  y: 233
                   width: 522
                   height: 2
                   radius: 0
@@ -115,137 +115,285 @@ lvgl:
                   bg_color: 0x777777
                   bg_opa: 70%
 
-              - label:
-                  id: icon_livingroom
+              - obj:
+                  id: box_livingroom_icon
                   align: top_left
-                  x: 32
-                  y: 22
-                  text_font: font_mdi_36
-                  text_color: black
-                  text: "\U000F04B9"
+                  x: 30
+                  y: 8
+                  width: 42
+                  height: 42
+                  radius: 0
+                  border_width: 0
+                  bg_opa: 0%
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: icon_livingroom
+                        align: center
+                        x: 0
+                        y: 0
+                        text_font: font_mdi_36
+                        text_color: black
+                        text: "\U000F04B9"
               - label:
                   id: lbl_livingroom_title
                   align: top_left
-                  x: 80
-                  y: 26
+                  x: 92
+                  y: 16
                   text_font: font_roboto_28
                   text_color: black
                   text: "Living Room"
               - label:
+                  id: lbl_livingroom_temp_icon
+                  align: top_left
+                  x: 332
+                  y: 14
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F050F"
+              - label:
                   id: lbl_livingroom_temp
                   align: top_left
-                  x: 318
-                  y: 29
+                  x: 362
+                  y: 19
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "T: --.- C"
+                  text: "--.-"
+              - label:
+                  id: lbl_livingroom_temp_unit
+                  align: top_left
+                  x: 420
+                  y: 14
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F0504"
+              - label:
+                  id: lbl_livingroom_humidity_icon
+                  align: top_left
+                  x: 460
+                  y: 14
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F058E"
               - label:
                   id: lbl_livingroom_humidity
                   align: top_left
-                  x: 428
-                  y: 29
+                  x: 490
+                  y: 19
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "H: --.- %"
+                  text: "--.- %"
 
-              - label:
-                  id: icon_bedroom
+              - obj:
+                  id: box_bedroom_icon
                   align: top_left
-                  x: 32
-                  y: 103
-                  text_font: font_mdi_36
-                  text_color: black
-                  text: "\U000F0FD0"
+                  x: 30
+                  y: 89
+                  width: 42
+                  height: 42
+                  radius: 0
+                  border_width: 0
+                  bg_opa: 0%
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: icon_bedroom
+                        align: center
+                        x: 0
+                        y: 0
+                        text_font: font_mdi_36
+                        text_color: black
+                        text: "\U000F0FD0"
               - label:
                   id: lbl_bedroom_title
                   align: top_left
-                  x: 80
-                  y: 107
+                  x: 92
+                  y: 97
                   text_font: font_roboto_28
                   text_color: black
                   text: "Bedroom"
               - label:
+                  id: lbl_bedroom_temp_icon
+                  align: top_left
+                  x: 332
+                  y: 95
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F050F"
+              - label:
                   id: lbl_bedroom_temp
                   align: top_left
-                  x: 318
-                  y: 110
+                  x: 362
+                  y: 100
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "T: --.- C"
+                  text: "--.-"
+              - label:
+                  id: lbl_bedroom_temp_unit
+                  align: top_left
+                  x: 420
+                  y: 95
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F0504"
+              - label:
+                  id: lbl_bedroom_humidity_icon
+                  align: top_left
+                  x: 460
+                  y: 95
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F058E"
               - label:
                   id: lbl_bedroom_humidity
                   align: top_left
-                  x: 428
-                  y: 110
+                  x: 490
+                  y: 100
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "H: --.- %"
+                  text: "--.- %"
 
-              - label:
-                  id: icon_bathroom
+              - obj:
+                  id: box_bathroom_icon
                   align: top_left
-                  x: 32
-                  y: 184
-                  text_font: font_mdi_36
-                  text_color: black
-                  text: "\U000F1818"
+                  x: 30
+                  y: 170
+                  width: 42
+                  height: 42
+                  radius: 0
+                  border_width: 0
+                  bg_opa: 0%
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: icon_bathroom
+                        align: center
+                        x: 0
+                        y: 0
+                        text_font: font_mdi_36
+                        text_color: black
+                        text: "\U000F1818"
               - label:
                   id: lbl_bathroom_title
                   align: top_left
-                  x: 80
-                  y: 188
+                  x: 92
+                  y: 178
                   text_font: font_roboto_28
                   text_color: black
                   text: "Bathroom"
               - label:
+                  id: lbl_bathroom_temp_icon
+                  align: top_left
+                  x: 332
+                  y: 176
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F050F"
+              - label:
                   id: lbl_bathroom_temp
                   align: top_left
-                  x: 318
-                  y: 191
+                  x: 362
+                  y: 181
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "T: --.- C"
+                  text: "--.-"
+              - label:
+                  id: lbl_bathroom_temp_unit
+                  align: top_left
+                  x: 420
+                  y: 176
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F0504"
+              - label:
+                  id: lbl_bathroom_humidity_icon
+                  align: top_left
+                  x: 460
+                  y: 176
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F058E"
               - label:
                   id: lbl_bathroom_humidity
                   align: top_left
-                  x: 428
-                  y: 191
+                  x: 490
+                  y: 181
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "H: --.- %"
+                  text: "--.- %"
 
-              - label:
-                  id: icon_corridor
+              - obj:
+                  id: box_corridor_icon
                   align: top_left
-                  x: 32
-                  y: 265
-                  text_font: font_mdi_36
-                  text_color: black
-                  text: "\U000F0F90"
+                  x: 30
+                  y: 251
+                  width: 42
+                  height: 42
+                  radius: 0
+                  border_width: 0
+                  bg_opa: 0%
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: icon_corridor
+                        align: center
+                        x: 0
+                        y: 0
+                        text_font: font_mdi_36
+                        text_color: black
+                        text: "\U000F0F90"
               - label:
                   id: lbl_corridor_title
                   align: top_left
-                  x: 80
-                  y: 269
+                  x: 92
+                  y: 249
                   text_font: font_roboto_28
                   text_color: black
                   text: "Corridor"
               - label:
+                  id: lbl_corridor_temp_icon
+                  align: top_left
+                  x: 332
+                  y: 257
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F050F"
+              - label:
                   id: lbl_corridor_temp
                   align: top_left
-                  x: 318
-                  y: 272
+                  x: 362
+                  y: 262
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "T: --.- C"
+                  text: "--.-"
+              - label:
+                  id: lbl_corridor_temp_unit
+                  align: top_left
+                  x: 420
+                  y: 257
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F0504"
+              - label:
+                  id: lbl_corridor_humidity_icon
+                  align: top_left
+                  x: 460
+                  y: 257
+                  text_font: font_mdi_28
+                  text_color: 0x333333
+                  text: "\U000F058E"
               - label:
                   id: lbl_corridor_humidity
                   align: top_left
-                  x: 428
-                  y: 272
+                  x: 490
+                  y: 262
                   text_font: font_roboto_22
                   text_color: 0x333333
-                  text: "H: --.- %"
+                  text: "--.- %"
 
         - obj:
             id: overview_col_divider

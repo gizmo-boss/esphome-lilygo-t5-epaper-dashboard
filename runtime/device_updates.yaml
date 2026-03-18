@@ -95,12 +95,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_livingroom_temp
                 text:
-                  format: "T: %.1f C"
+                  format: "%.1f"
                   args: [ id(livingroom_temp).state ]
           else:
             - lvgl.label.update:
                 id: lbl_livingroom_temp
-                text: "T: --.- C"
+                text: "--.-"
       - if:
           condition:
             lambda: |-
@@ -109,12 +109,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_livingroom_humidity
                 text:
-                  format: "H: %.1f %%"
+                  format: "%.1f %%"
                   args: [ id(livingroom_humidity).state ]
           else:
             - lvgl.label.update:
                 id: lbl_livingroom_humidity
-                text: "H: --.- %"
+                text: "--.- %"
       - if:
           condition:
             lambda: |-
@@ -123,12 +123,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_bedroom_temp
                 text:
-                  format: "T: %.1f C"
+                  format: "%.1f"
                   args: [ id(bedroom_temp).state ]
           else:
             - lvgl.label.update:
                 id: lbl_bedroom_temp
-                text: "T: --.- C"
+                text: "--.-"
       - if:
           condition:
             lambda: |-
@@ -137,12 +137,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_bedroom_humidity
                 text:
-                  format: "H: %.1f %%"
+                  format: "%.1f %%"
                   args: [ id(bedroom_humidity).state ]
           else:
             - lvgl.label.update:
                 id: lbl_bedroom_humidity
-                text: "H: --.- %"
+                text: "--.- %"
       - if:
           condition:
             lambda: |-
@@ -151,12 +151,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_bathroom_temp
                 text:
-                  format: "T: %.1f C"
+                  format: "%.1f"
                   args: [ id(bathroom_temp).state ]
           else:
             - lvgl.label.update:
                 id: lbl_bathroom_temp
-                text: "T: --.- C"
+                text: "--.-"
       - if:
           condition:
             lambda: |-
@@ -165,12 +165,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_bathroom_humidity
                 text:
-                  format: "H: %.1f %%"
+                  format: "%.1f %%"
                   args: [ id(bathroom_humidity).state ]
           else:
             - lvgl.label.update:
                 id: lbl_bathroom_humidity
-                text: "H: --.- %"
+                text: "--.- %"
       - if:
           condition:
             lambda: |-
@@ -179,12 +179,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_corridor_temp
                 text:
-                  format: "T: %.1f C"
+                  format: "%.1f"
                   args: [ id(corridor_temp).state ]
           else:
             - lvgl.label.update:
                 id: lbl_corridor_temp
-                text: "T: --.- C"
+                text: "--.-"
       - if:
           condition:
             lambda: |-
@@ -193,12 +193,12 @@ interval:
             - lvgl.label.update:
                 id: lbl_corridor_humidity
                 text:
-                  format: "H: %.1f %%"
+                  format: "%.1f %%"
                   args: [ id(corridor_humidity).state ]
           else:
             - lvgl.label.update:
                 id: lbl_corridor_humidity
-                text: "H: --.- %"
+                text: "--.- %"
 
       - if:
           condition:
