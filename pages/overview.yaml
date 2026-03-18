@@ -148,7 +148,7 @@ lvgl:
                   id: lbl_livingroom_temp_icon
                   align: top_left
                   x: 332
-                  y: 14
+                  y: 16
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F050F"
@@ -163,23 +163,23 @@ lvgl:
               - label:
                   id: lbl_livingroom_temp_unit
                   align: top_left
-                  x: 420
-                  y: 14
-                  text_font: font_mdi_28
+                  x: 402
+                  y: 19
+                  text_font: font_mdi_22
                   text_color: 0x333333
                   text: "\U000F0504"
               - label:
                   id: lbl_livingroom_humidity_icon
                   align: top_left
-                  x: 460
-                  y: 14
+                  x: 438
+                  y: 16
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F058E"
               - label:
                   id: lbl_livingroom_humidity
                   align: top_left
-                  x: 490
+                  x: 466
                   y: 19
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -218,7 +218,7 @@ lvgl:
                   id: lbl_bedroom_temp_icon
                   align: top_left
                   x: 332
-                  y: 95
+                  y: 97
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F050F"
@@ -233,23 +233,23 @@ lvgl:
               - label:
                   id: lbl_bedroom_temp_unit
                   align: top_left
-                  x: 420
-                  y: 95
-                  text_font: font_mdi_28
+                  x: 402
+                  y: 100
+                  text_font: font_mdi_22
                   text_color: 0x333333
                   text: "\U000F0504"
               - label:
                   id: lbl_bedroom_humidity_icon
                   align: top_left
-                  x: 460
-                  y: 95
+                  x: 438
+                  y: 97
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F058E"
               - label:
                   id: lbl_bedroom_humidity
                   align: top_left
-                  x: 490
+                  x: 466
                   y: 100
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -288,7 +288,7 @@ lvgl:
                   id: lbl_bathroom_temp_icon
                   align: top_left
                   x: 332
-                  y: 176
+                  y: 178
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F050F"
@@ -303,23 +303,23 @@ lvgl:
               - label:
                   id: lbl_bathroom_temp_unit
                   align: top_left
-                  x: 420
-                  y: 176
-                  text_font: font_mdi_28
+                  x: 402
+                  y: 181
+                  text_font: font_mdi_22
                   text_color: 0x333333
                   text: "\U000F0504"
               - label:
                   id: lbl_bathroom_humidity_icon
                   align: top_left
-                  x: 460
-                  y: 176
+                  x: 438
+                  y: 178
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F058E"
               - label:
                   id: lbl_bathroom_humidity
                   align: top_left
-                  x: 490
+                  x: 466
                   y: 181
                   text_font: font_roboto_22
                   text_color: 0x333333
@@ -358,7 +358,7 @@ lvgl:
                   id: lbl_corridor_temp_icon
                   align: top_left
                   x: 332
-                  y: 257
+                  y: 259
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F050F"
@@ -373,23 +373,23 @@ lvgl:
               - label:
                   id: lbl_corridor_temp_unit
                   align: top_left
-                  x: 420
-                  y: 257
-                  text_font: font_mdi_28
+                  x: 402
+                  y: 262
+                  text_font: font_mdi_22
                   text_color: 0x333333
                   text: "\U000F0504"
               - label:
                   id: lbl_corridor_humidity_icon
                   align: top_left
-                  x: 460
-                  y: 257
+                  x: 438
+                  y: 259
                   text_font: font_mdi_28
                   text_color: 0x333333
                   text: "\U000F058E"
               - label:
                   id: lbl_corridor_humidity
                   align: top_left
-                  x: 490
+                  x: 466
                   y: 262
                   text_font: font_roboto_22
                   text_color: 0x333333

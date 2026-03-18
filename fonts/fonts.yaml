@@ -23,6 +23,11 @@ font:
     size: 80
 
   - file: "fonts/materialdesignicons-webfont.ttf"
+    id: font_mdi_22
+    size: 22
+    glyphs: !include glyphs.yaml
+
+  - file: "fonts/materialdesignicons-webfont.ttf"
     id: font_mdi_28
     size: 28
     glyphs: !include glyphs.yaml
