@@ -483,15 +483,15 @@ lvgl:
                   id: lbl_overview_outdoor_temp_primary
                   align: top_left
                   x: 86
-                  y: 8
+                  y: -10
                   text_font: font_roboto_44
                   text_color: 0x666666
-                  text: "--"
+                  text: "--.-"
               - label:
                   id: lbl_overview_outdoor_temp_unit
                   align: top_left
-                  x: 206
-                  y: 10
+                  x: 216
+                  y: 0
                   text_font: font_mdi_36
                   text_color: 0x666666
                   text: "\U000F0504"
