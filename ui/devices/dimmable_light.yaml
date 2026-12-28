@@ -1,0 +1,56 @@
+# A lamp with brightness: like a switch, plus the lamp page when its tile is held.
+# required vars: uid, entity, name, col, row, rows
+lvgl:
+  pages:
+  - id: !extend rooms
+    widgets:
+    - obj:
+        <<: !include { file: ../widgets/tile.yaml, vars: { uid: "${uid}", col: "${col}", row: "${row}", rows: "${rows}" } }
+        on_short_click:
+        - homeassistant.action:
+            action: light.toggle
+            data: { entity_id: "${entity}" }
+        on_long_press:
+        - lambda: |-
+            id(lamp_entity) = "${entity}";
+            ui::text(id(lamp_name), "${name}");
+        - script.execute: show_${uid}
+        - lvgl.page.show: lamp
+        widgets:
+        - label: { align: LEFT_MID, x: 14, text_font: icons, text: "\U000F0336" }
+        - label: { align: LEFT_MID, x: 68, text_font: text_md, text: "${name}" }
+        - label: { align: RIGHT_MID, x: -2, text_font: icons_sm, text: "\U000F01D9" }
+
+binary_sensor:
+- id: ${uid}_state
+  platform: homeassistant
+  entity_id: ${entity}
+  trigger_on_initial_state: true
+  on_state:
+  - lambda: ui::checked(id(${uid}_tile), x);
+  - script.execute: count_lights
+  - script.execute: show_${uid}
+
+sensor:
+- id: ${uid}_brightness # 0-255, unknown while the lamp is off
+  platform: homeassistant
+  entity_id: ${entity}
+  attribute: brightness
+  on_value:
+  - script.execute: show_${uid}
+
+script:
+# Bring the lamp page in line with this lamp, unless it shows another one.
+- id: show_${uid}
+  then:
+  - lambda: |-
+      if (id(lamp_entity) != "${entity}")
+        return;
+      const float level = id(${uid}_brightness).state;
+      if (!id(${uid}_state).has_state()) {
+        id(render_lamp).execute(-1);
+      } else if (!id(${uid}_state).state) {
+        id(render_lamp).execute(0);
+      } else {
+        id(render_lamp).execute(std::isnan(level) ? -1 : std::max(1, (int) std::lround(level * 100 / 255)));
+      }

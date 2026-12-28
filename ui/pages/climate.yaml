@@ -1,0 +1,8 @@
+# The columns come from ui/devices/climate.yaml.
+id: climate
+<<: !include ../widgets/page.yaml
+on_load:
+- script.execute: { id: page_shown, page: 2 }
+widgets:
+- obj: { x: 319, y: 16, width: 2, height: 412, bg_color: "${color_line}", bg_opa: COVER }
+- obj: { x: 639, y: 16, width: 2, height: 412, bg_color: "${color_line}", bg_opa: COVER }

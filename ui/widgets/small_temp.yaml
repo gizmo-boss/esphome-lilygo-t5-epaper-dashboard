@@ -1,0 +1,9 @@
+# required vars: uid, name, x, w (width of the name)
+x: ${x}
+y: 350
+width: 290
+height: 86
+scrollable: false
+widgets:
+- label: { x: 0, y: 33, text_color: "${color_caption}", text: "${name}" }
+- label: { id: "${uid}_home_temp", x: "${w + 14}", y: 13, text_font: text_xl, text: "--" }

@@ -1,0 +1,59 @@
+# The panel itself. Its battery and Wi-Fi sensors are in device.yaml and
+# common.yaml, run_sdl.yaml has stand-ins.
+sensor:
+- id: panel_uptime
+  platform: uptime
+  internal: true
+  update_interval: 60s
+  on_value:
+  - script.execute: render_panel
+
+script:
+- id: render_panel
+  then:
+  - lambda: |-
+      const float soc = id(panel_battery).state;
+      ui::number(id(panel_battery_value), "%.0f%%", soc);
+      ui::number(id(panel_voltage_value), "%.2f V", id(panel_voltage).state);
+      lv_bar_set_value(id(panel_battery_bar), std::isnan(soc) ? 0 : (int) std::lround(soc), LV_ANIM_OFF);
+
+      // Once shown it stays until 25%, so that it doesn't flicker around 20%.
+      const bool was_low = lv_obj_has_flag(id(nav_settings_gear), LV_OBJ_FLAG_HIDDEN);
+      const bool low = soc < (was_low ? 25 : 20); // false while unknown
+      ui::visible(id(nav_settings_gear), !low);
+      ui::visible(id(nav_settings_low), low);
+      ui::visible(id(nav_settings_percent), low);
+      ui::number(id(nav_settings_percent), "%.0f%%", soc);
+
+      const float signal = id(panel_wifi).state;
+      if (std::isnan(signal)) {
+        ui::text(id(panel_wifi_value), "--");
+      } else {
+        ui::textf(id(panel_wifi_value), "%s, %.0f dBm", signal >= -70 ? "Good" : signal >= -80 ? "Fair" : "Weak", signal);
+      }
+      ui::text(id(panel_ha_value), id(ha_connected) ? "Connected" : "No connection");
+
+      const float uptime = id(panel_uptime).state;
+      const int minutes = std::isnan(uptime) ? 0 : (int) (uptime / 60);
+      if (minutes < 60) {
+        ui::textf(id(panel_uptime_value), "%dmin", minutes);
+      } else if (minutes < 24 * 60) {
+        ui::textf(id(panel_uptime_value), "%dh %dmin", minutes / 60, minutes % 60);
+      } else {
+        ui::textf(id(panel_uptime_value), "%dd %dh", minutes / 1440, minutes / 60 % 24);
+      }
+
+- id: render_settings
+  then:
+  - lambda: |-
+      ui::checked(id(setting_home_30), id(setting_home) == 30);
+      ui::checked(id(setting_home_60), id(setting_home) == 60);
+      ui::checked(id(setting_home_300), id(setting_home) == 300);
+      ui::checked(id(setting_home_0), id(setting_home) == 0);
+      ui::checked(id(setting_data_10), id(setting_data) == 10);
+      ui::checked(id(setting_data_30), id(setting_data) == 30);
+      ui::checked(id(setting_data_60), id(setting_data) == 60);
+      ui::checked(id(setting_clean_30), id(setting_clean) == 30);
+      ui::checked(id(setting_clean_60), id(setting_clean) == 60);
+      ui::checked(id(setting_clean_180), id(setting_clean) == 180);
+      ui::checked(id(setting_clean_360), id(setting_clean) == 360);

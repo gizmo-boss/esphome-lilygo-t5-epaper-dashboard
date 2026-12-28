@@ -1,0 +1,83 @@
+# A climate device: column on Climate, state and target. Its mode buttons come
+# from climate_modes_*.yaml, which also provides render_${uid}_modes.
+# required vars: uid, index (0-2), entity, name
+lvgl:
+  pages:
+  - id: !extend climate
+    widgets:
+    - obj:
+        id: ${uid}_column
+        x: ${20 + index * 320}
+        y: 12
+        width: 280
+        height: 424
+        scrollable: false
+        widgets:
+        - label: { x: 0, y: 0, text_font: text_md, text: "${name}" }
+        - label: { id: "${uid}_status", align: TOP_RIGHT, y: 3, text_color: "${color_caption}", text: "--" }
+        - label: { id: "${uid}_now", x: -4, y: 28, text_font: num_lg, text: "--" }
+        - label: { id: "${uid}_now_caption", x: 170, y: 108, text_color: "${color_caption}", text: "now" }
+        - obj:
+            <<: !include { file: ../widgets/stepper.yaml, vars: { align: TOP_LEFT, index: "${index}", delta: -1, icon: "\U000F0374" } }
+        - label: { align: TOP_MID, y: 162, text_color: "${color_caption}", text: "Target" }
+        - label: { id: "${uid}_target", align: TOP_MID, y: 186, text_font: text_xl, text: "--" }
+        - obj:
+            <<: !include { file: ../widgets/stepper.yaml, vars: { align: TOP_RIGHT, index: "${index}", delta: 1, icon: "\U000F0415" } }
+
+script:
+- id: render_${uid}
+  then:
+  - lambda: |-
+      const int target = id(climate_target)[${index}];
+      ui::number(id(${uid}_now), "%.0f°", id(${uid}_current).state);
+      ui::follow(id(${uid}_now_caption), id(${uid}_now), 10, 22);
+      ui::text(id(${uid}_status), ui::mode_label(id(${uid}_mode).state, id(${uid}_action).state));
+      if (target < 0) {
+        ui::text(id(${uid}_target), "--");
+      } else {
+        ui::textf(id(${uid}_target), "%d°", target);
+      }
+  - script.execute: render_${uid}_modes
+  - script.execute: count_climate
+# `mode: restart` plus the delay sends only the value that was settled on.
+# One script per device, so adjusting two in a row can't drop the first.
+- id: send_${uid}_target
+  mode: restart
+  then:
+  - delay: ${control_send_delay}
+  - homeassistant.action:
+      action: climate.set_temperature
+      data_template:
+        entity_id: ${entity}
+        temperature: !lambda return std::to_string(id(climate_target)[${index}]);
+
+sensor:
+- id: ${uid}_current
+  platform: homeassistant
+  entity_id: ${entity}
+  attribute: current_temperature
+  on_value:
+  - script.execute: render_${uid}
+- id: ${uid}_target_state
+  platform: homeassistant
+  entity_id: ${entity}
+  attribute: temperature
+  on_value:
+  - lambda: |-
+      // A late report must not undo taps that are still being collected.
+      if (!id(send_${uid}_target).is_running())
+        id(climate_target)[${index}] = std::isnan(x) ? -1 : (int) std::lround(x);
+  - script.execute: render_${uid}
+
+text_sensor:
+- id: ${uid}_mode
+  platform: homeassistant
+  entity_id: ${entity}
+  on_value:
+  - script.execute: render_${uid}
+- id: ${uid}_action
+  platform: homeassistant
+  entity_id: ${entity}
+  attribute: hvac_action
+  on_value:
+  - script.execute: render_${uid}

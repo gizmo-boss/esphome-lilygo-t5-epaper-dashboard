@@ -1,0 +1,8 @@
+# The panel shows 16 greys, but only black on white is readable from the sofa.
+# Dark grey is for captions, light grey for lines. Nothing else.
+color_paper: "0xFFFFFF"
+color_ink: "0x000000"
+color_caption: "0x333333"
+color_line: "0x999999"
+# How long to collect taps on - and + before sending the target.
+control_send_delay: 800ms

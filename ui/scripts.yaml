@@ -1,0 +1,189 @@
+# --- Navigation ---------------------------------------------------------
+- id: page_shown
+  parameters:
+    page: int
+  then:
+  - lambda: |-
+      if (id(current_page) == page)
+        return;
+      id(current_page) = page;
+      ui::checked(id(nav_home), page == 0);
+      ui::checked(id(nav_rooms), page == 1 || page == 4);
+      ui::checked(id(nav_climate), page == 2);
+      ui::checked(id(nav_energy), page == 3);
+      ui::checked(id(nav_settings), page == 5);
+      // Home already shows the time, in much larger digits.
+      ui::visible(id(nav_home_state), page != 0);
+      lv_obj_set_y(id(nav_home_name), page == 0 ? 0 : -15);
+      // A new page changes most pixels, a good moment to clean up.
+      id(clean_display).execute();
+
+# --- Clock and status line ----------------------------------------------
+- id: render_clock
+  then:
+  - lambda: |-
+      auto now = id(ha_time).now();
+      if (!now.is_valid())
+        return;
+      ui::text(id(home_clock), now.strftime("%H:%M").c_str());
+      ui::text(id(nav_home_state), now.strftime("%H:%M").c_str());
+      ui::textf(id(home_date), "%s, %d %s", now.strftime("%A").c_str(), (int) now.day_of_month,
+                now.strftime("%B").c_str());
+
+- id: set_connected
+  parameters:
+    connected: bool
+  then:
+  - lambda: |-
+      if (id(ha_connected) == connected)
+        return;
+      id(ha_connected) = connected;
+      id(render_status).execute();
+      id(render_panel).execute();
+
+- id: render_status
+  then:
+  - lambda: |-
+      // The binary sensor and the level arrive separately. An active alert
+      // always shows as one, whatever the level says at that moment.
+      const std::string &level = id(air_alert_level).state;
+      const bool active = id(air_alert_started_at) != 0;
+      const bool alert = active || level == "yellow" || level == "red";
+
+      ui::visible(id(home_alert), alert);
+      ui::text(id(home_alert_text), level == "yellow" ? "Air alert: yellow" : level == "red" ? "Air alert: red" : "Air alert");
+      if (active) {
+        const unsigned minutes = (millis() - id(air_alert_started_at)) / 60000;
+        if (minutes < 60) {
+          ui::textf(id(home_alert_time), "%u min", minutes);
+        } else {
+          ui::textf(id(home_alert_time), "%u h %u min", minutes / 60, minutes % 60);
+        }
+      } else {
+        ui::text(id(home_alert_time), " ");
+      }
+
+      // On battery the pill takes the place of "No air alert"; a real alert has
+      // its own banner below and shows together with it.
+      const bool on_battery = id(ha_connected) && id(source_state).state == "offgrid";
+      const float soc = id(battery_soc).state;
+      const std::string &left = id(battery_time).state;
+      ui::visible(id(home_battery), on_battery);
+      if (std::isnan(soc)) {
+        ui::text(id(home_battery_text), "On battery");
+      } else if (left.empty() || id(battery_status).state != "Discharging") {
+        ui::textf(id(home_battery_text), "On battery %.0f%%", soc);
+      } else {
+        ui::textf(id(home_battery_text), "On battery %.0f%%, %s left", soc, left.c_str());
+      }
+
+      const bool show = !id(ha_connected) || (!alert && !on_battery);
+      ui::visible(id(home_status), show);
+      ui::visible(id(home_status_icon), show);
+      ui::text(id(home_status_icon), id(ha_connected) ? "\U000F0499" : "\U000F05AA");
+      const float yellow = id(air_alert_yellow_today).state, red = id(air_alert_red_today).state;
+      if (!id(ha_connected)) {
+        ui::text(id(home_status), "No connection, readings are old");
+      } else if (level != "safe") {
+        ui::text(id(home_status), "Air alert status unknown");
+      } else if (std::isnan(yellow) || std::isnan(red)) {
+        ui::text(id(home_status), "No air alert");
+      } else {
+        ui::textf(id(home_status), "No air alert. Today: %.0f yellow, %.0f red", yellow, red);
+      }
+
+# --- Lights -------------------------------------------------------------
+# Under Rooms in the navigation bar. The bathroom fan is deliberately not counted.
+- id: count_lights
+  then:
+  - lambda: |-
+      int on = 0;
+      for (auto *lamp : std::initializer_list<binary_sensor::BinarySensor *>{
+               id(bedroom_light_state), id(torsher_state), id(stylage_light_state), id(living_room_light_state),
+               id(kitchen_light_state), id(dinner_table_state), id(bathroom_light_state), id(mirror_state),
+               id(corridor_light_state), id(closet_light_state)})
+        on += lamp->has_state() && lamp->state;
+      if (on == 0) {
+        ui::text(id(nav_rooms_state), "All off");
+      } else {
+        ui::textf(id(nav_rooms_state), on == 1 ? "%d light on" : "%d lights on", on);
+      }
+
+# --- Lamp page ----------------------------------------------------------
+# percent: 0 = off, -1 = unknown
+- id: render_lamp
+  parameters:
+    percent: int
+  then:
+  - lambda: |-
+      if (percent < 0) {
+        ui::text(id(lamp_value), "--");
+      } else {
+        ui::textf(id(lamp_value), "%d%%", percent);
+      }
+      // Lamps round what they are given, 25% may come back as 24 or 26.
+      auto near = [percent](int preset) { return percent > 0 && std::abs(percent - preset) <= 2; };
+      ui::checked(id(lamp_preset_0), percent == 0);
+      ui::checked(id(lamp_preset_10), near(10));
+      ui::checked(id(lamp_preset_25), near(25));
+      ui::checked(id(lamp_preset_50), near(50));
+      ui::checked(id(lamp_preset_75), near(75));
+      ui::checked(id(lamp_preset_100), near(100));
+
+- id: set_lamp_brightness
+  parameters:
+    percent: int
+  then:
+  - if:
+      condition:
+        lambda: return percent == 0;
+      then:
+      - homeassistant.action:
+          action: light.turn_off
+          data_template:
+            entity_id: !lambda return id(lamp_entity);
+      else:
+      - homeassistant.action:
+          action: light.turn_on
+          data_template:
+            entity_id: !lambda return id(lamp_entity);
+            brightness_pct: !lambda return std::to_string(percent);
+
+# --- Climate ------------------------------------------------------------
+- id: step_climate_target
+  parameters:
+    index: int
+    delta: int
+  then:
+  - lambda: |-
+      int &target = id(climate_target)[index];
+      if (target < 0) // unknown until Home Assistant reports it
+        return;
+      target = clamp(target + delta, 16, 30);
+      if (index == 0) {
+        id(send_thermostat_target).execute();
+        id(render_thermostat).execute();
+      } else if (index == 1) {
+        id(send_livingroom_ac_target).execute();
+        id(render_livingroom_ac).execute();
+      } else {
+        id(send_bedroom_ac_target).execute();
+        id(render_bedroom_ac).execute();
+      }
+
+# Under Climate in the navigation bar.
+- id: count_climate
+  then:
+  - lambda: |-
+      int on = 0, heating = 0, cooling = 0;
+      for (auto *device : {id(thermostat_mode), id(livingroom_ac_mode), id(bedroom_ac_mode)}) {
+        const std::string &mode = device->state;
+        on += !mode.empty() && mode != "off" && mode != "unavailable" && mode != "unknown";
+        heating += mode == "heat";
+        cooling += mode == "cool";
+      }
+      if (on == 0) {
+        ui::text(id(nav_climate_state), "All off");
+      } else {
+        ui::textf(id(nav_climate_state), "%d %s", on, on == heating ? "heating" : on == cooling ? "cooling" : "on");
+      }

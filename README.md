@@ -1,17 +1,51 @@
-# ESPHome Build + Upload (Python 3.11 or 3.12 venv)
+# E-paper home panel
 
-This folder contains a Windows command workflow for ESPHome using `run.yaml` (device) and `run_sdl.yaml` (host preview).
+A Home Assistant panel on a LilyGo T5 4.7" S3 (960x540 e-paper with touch) that
+stands under the TV: time and temperature readable from the sofa, lights,
+climate and energy at arm's length. Pure ESPHome.
 
-## Files
+![Screens](images/screens.png)
 
-- `setup_venv.cmd`: Creates `.venv311` with Python 3.11 (or 3.12 if 3.11 is unavailable) and installs ESPHome.
-- `build.cmd`: Command-based helper (`validate`, `build`, `upload`, `logs`, `run`, `sdl`).
-- `run.yaml`: Device configuration for LilyGo T5.
-- `run_sdl.yaml`: SDL host preview config.
-- `runtime/device_updates.yaml`: Runtime LVGL updates for device mode.
-- `runtime/sdl_updates.yaml`: Runtime LVGL updates for SDL preview.
+## Screens
 
-## 1) Set up virtual environment
+- **Home**: clock, outdoor and living room temperature, the other rooms, air alert.
+  On a power cut also how long the battery lasts.
+- **Rooms**: every light and the fan. Black means on. Hold Stylage for its brightness.
+- **Climate**: target, mode and fan speed of the floor heating and both ACs.
+- **Energy**: current source, battery and grid.
+- **Settings** (the gear): the panel's own battery, Wi-Fi and uptime; when to return
+  to Home, how often to update and to clean the screen. Below 20% the gear turns into
+  the charge of the panel's battery. The charge is estimated from the voltage.
+
+The button on the side goes to Home and cleans the screen.
+
+## Before the first start
+
+The panel controls devices, which Home Assistant blocks by default: open
+Settings > Devices & services > ESPHome, configure this device and turn on
+**Allow the device to perform Home Assistant actions**.
+
+## Structure
+
+- `run.yaml`: the device. `run_sdl.yaml`: preview on a PC with example readings.
+- `common.yaml`: network and Home Assistant. `device.yaml`: hardware.
+- `ui/devices/index.yaml`: every light, room and climate device, one line each. **Start here to change what is shown.**
+- `ui/pages/`, `ui/widgets/`: layout. `ui/data/`: the other readings. `ui/tokens.yaml`: colours and timings.
+- `components/lilygo_t5_47_plus/`: display, touch and battery drivers.
+
+## How the screen refreshes
+
+- A change redraws only the pixels that differ, without flashing.
+- This leaves faint traces. A flashing refresh removes them on every page change and at least once an hour (see Settings).
+- Readings that change by themselves are shown at most every 10 s (see Settings). Touches, the clock and air alerts are shown right away.
+
+If old digits stay visible, raise `erase_frames` in `device.yaml`.
+
+## Build and upload (Python 3.11 or 3.12 venv)
+
+On Windows, `setup_venv.cmd` creates `.venv311` with ESPHome and `build.cmd` runs it.
+
+### 1) Set up virtual environment
 
 Open `cmd.exe` in this folder and run:
 
@@ -21,7 +55,7 @@ setup_venv.cmd
 
 This creates `.venv311` using Python 3.11 (`py -3.11`) when available, otherwise Python 3.12 (`py -3.12`).
 
-## 2) Validate config only (no upload)
+### 2) Validate config only (no upload)
 
 ```bat
 build.cmd validate
@@ -29,13 +63,13 @@ build.cmd validate
 
 Use this while iterating UI YAML structure and IDs. It is the fastest feedback loop and does not touch the device.
 
-## 3) Build firmware only
+### 3) Build firmware only
 
 ```bat
 build.cmd build
 ```
 
-## 4) Upload to device
+### 4) Upload to device
 
 Use your serial port (example: `COM7`):
 
@@ -49,7 +83,7 @@ Or OTA by IP:
 build.cmd upload 192.168.1.50
 ```
 
-## 5) Build + upload in one command
+### 5) Build + upload in one command
 
 ```bat
 build.cmd run COM7
@@ -61,7 +95,7 @@ Or OTA by IP:
 build.cmd run 192.168.1.50
 ```
 
-## 6) View logs
+### 6) View logs
 
 ```bat
 build.cmd logs COM7
@@ -73,13 +107,13 @@ Or OTA by IP:
 build.cmd logs 192.168.1.50
 ```
 
-## 7) Run SDL preview
+### 7) Run SDL preview
 
 ```bat
 build.cmd sdl
 ```
 
-## Notes
+### Notes
 
 - `build.cmd` supports: `validate`, `build`, `upload <device>`, `logs <device>`, `run <device>`, `sdl`.
 - If `.venv311` does not exist, run `setup_venv.cmd` first.
@@ -94,7 +128,7 @@ If you want visual preview on PC without flashing device, use:
 run_sdl.yaml
 ```
 
-This config uses ESPHome `host` + `display: sdl` and reuses your `layout/`, `pages/`, `widgets/`, and `fonts/` packages.
+This config uses ESPHome `host` + `display: sdl` with the same `ui/` and `fonts/`, filled with the example readings from `ui/demo.yaml`.
 
 On Windows, ESPHome SDL is best run via WSL (Ubuntu). Native Windows setup usually fails without `sdl2-config` in PATH.
 

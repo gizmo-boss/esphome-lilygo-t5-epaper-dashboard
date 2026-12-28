@@ -191,6 +191,24 @@ void epd_push_pixels(Rect_t area, int16_t time, int32_t color) {
   epd_end_frame();
 }
 
+void IRAM_ATTR epd_drive_rows(int32_t y, int32_t height, const uint8_t *ops, int16_t time) {
+  epd_start_frame();
+  for (int32_t i = 0; i < EPD_HEIGHT; i++) {
+    if (i < y || i >= y + height) {
+      skip_row(time);
+      continue;
+    }
+    memcpy(epd_get_current_buffer(), ops, EPD_LINE_BYTES);
+    ops += EPD_LINE_BYTES;
+    write_row(time);
+  }
+  if (!skipping) {
+    // Since we "pipeline" row output, we still have to latch out the last row.
+    write_row(time);
+  }
+  epd_end_frame();
+}
+
 void epd_clear_area(Rect_t area) { epd_clear_area_cycles(area, 4, 50); }
 
 void epd_clear_area_cycles(Rect_t area, int32_t cycles, int32_t cycle_time) {

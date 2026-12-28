@@ -1,38 +1,79 @@
-# Centralized font definitions.
-# Material Design Icons (MDI) + Roboto.
+# Figtree for text and numbers, Material Design Icons for icons. The panel has
+# 234 dpi: 24 px is the smallest size that reads comfortably up close.
+- id: text_sm
+  file: &figtree_medium { type: gfonts, family: Figtree, weight: 500 }
+  size: 24
+  bpp: 4
+- id: text_md
+  file: &figtree_bold { type: gfonts, family: Figtree, weight: 700 }
+  size: 28
+  bpp: 4
+- id: text_ml
+  file: &figtree_semibold { type: gfonts, family: Figtree, weight: 600 }
+  size: 32
+  bpp: 4
+- id: text_lg
+  file: *figtree_semibold
+  size: 38
+  bpp: 4
+- id: text_xl
+  file: *figtree_bold
+  size: 50
+  bpp: 4
+# Digits only.
+- id: num_md
+  file: *figtree_bold
+  size: 72
+  bpp: 4
+  glyphs: &digits "-.:%°0123456789"
+- id: num_lg
+  file: *figtree_bold
+  size: 110
+  bpp: 4
+  glyphs: *digits
+- id: num_xl
+  file: *figtree_bold
+  size: 160
+  bpp: 4
+  glyphs: *digits
+- id: num_clock
+  file: *figtree_bold
+  size: 194
+  bpp: 4
+  glyphs: "-:0123456789"
 
-font:
-  - file: "gfonts://Roboto@400"
-    id: font_roboto_22
-    size: 22
-
-  - file: "gfonts://Roboto@500"
-    id: font_roboto_28
-    size: 28
-
-  - file: "gfonts://Roboto@500"
-    id: font_roboto_34
-    size: 34
-
-  - file: "gfonts://Roboto@800"
-    id: font_roboto_44
-    size: 64
-
-  - file: "gfonts://Roboto@700"
-    id: font_clock_80
-    size: 80
-
-  - file: "fonts/materialdesignicons-webfont.ttf"
-    id: font_mdi_22
-    size: 22
-    glyphs: !include glyphs.yaml
-
-  - file: "fonts/materialdesignicons-webfont.ttf"
-    id: font_mdi_28
-    size: 28
-    glyphs: !include glyphs.yaml
-
-  - file: "fonts/materialdesignicons-webfont.ttf"
-    id: font_mdi_36
-    size: 36
-    glyphs: !include glyphs.yaml
+- id: icons
+  file: &mdi fonts/materialdesignicons-webfont.ttf
+  size: 44
+  bpp: 4
+  glyphs: &icon_glyphs
+  - "\U000F06A1" # home-outline
+  - "\U000F0336" # lightbulb-outline
+  - "\U000F0210" # fan
+  - "\U000F050F" # thermometer
+  - "\U000F140C" # lightning-bolt-outline
+  - "\U000F0499" # shield-outline
+  - "\U000F0425" # power
+  - "\U000F0717" # snowflake
+  - "\U000F0238" # fire
+  - "\U000F006A" # autorenew
+  - "\U000F0374" # minus
+  - "\U000F0415" # plus
+  - "\U000F0D3E" # transmission-tower
+  - "\U000F0079" # battery
+  - "\U000F0028" # alert-circle
+  - "\U000F01D9" # dots-vertical
+  - "\U000F0141" # chevron-left
+  - "\U000F05AA" # wifi-off
+  - "\U000F08BB" # cog-outline
+  - "\U000F10CD" # battery-alert-variant-outline
+- id: icons_sm
+  file: *mdi
+  size: 32
+  bpp: 4
+  glyphs: *icon_glyphs
+- id: icons_lg
+  file: *mdi
+  size: 64
+  bpp: 4
+  glyphs: *icon_glyphs

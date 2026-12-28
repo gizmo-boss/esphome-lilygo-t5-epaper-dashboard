@@ -1,0 +1,52 @@
+# An air conditioner: five modes and the fan speed. required vars: uid, index, entity
+lvgl:
+  pages:
+  - id: !extend climate
+    widgets:
+    - obj:
+        <<: !include { file: ../widgets/segments.yaml, vars: { x: "${20 + index * 320}", y: 272, h: 72 } }
+        widgets:
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_mode_off", index: 0, count: 5, font: icons, text: "\U000F0425", action: climate.set_hvac_mode, entity: "${entity}", field: hvac_mode, value: "off" } }
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_mode_heat", index: 1, count: 5, font: icons, text: "\U000F0238", action: climate.set_hvac_mode, entity: "${entity}", field: hvac_mode, value: "heat" } }
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_mode_cool", index: 2, count: 5, font: icons, text: "\U000F0717", action: climate.set_hvac_mode, entity: "${entity}", field: hvac_mode, value: "cool" } }
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_mode_auto", index: 3, count: 5, font: icons, text: "\U000F006A", action: climate.set_hvac_mode, entity: "${entity}", field: hvac_mode, value: "auto" } }
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_mode_fan_only", index: 4, count: 5, font: icons, text: "\U000F0210", action: climate.set_hvac_mode, entity: "${entity}", field: hvac_mode, value: "fan_only" } }
+    - obj:
+        <<: !include { file: ../widgets/segments.yaml, vars: { x: "${20 + index * 320}", y: 360, h: 68 } }
+        widgets:
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_fan_low", index: 0, count: 4, font: text_sm, text: "Low", action: climate.set_fan_mode, entity: "${entity}", field: fan_mode, value: "low" } }
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_fan_medium", index: 1, count: 4, font: text_sm, text: "Med", action: climate.set_fan_mode, entity: "${entity}", field: fan_mode, value: "medium" } }
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_fan_high", index: 2, count: 4, font: text_sm, text: "High", action: climate.set_fan_mode, entity: "${entity}", field: fan_mode, value: "high" } }
+        - obj:
+            <<: !include { file: ../widgets/segment.yaml, vars: { id: "${uid}_fan_auto", index: 3, count: 4, font: text_sm, text: "Auto", action: climate.set_fan_mode, entity: "${entity}", field: fan_mode, value: "auto" } }
+
+text_sensor:
+- id: ${uid}_fan
+  platform: homeassistant
+  entity_id: ${entity}
+  attribute: fan_mode
+  on_value:
+  - script.execute: render_${uid}_modes
+
+script:
+- id: render_${uid}_modes
+  then:
+  - lambda: |-
+      const std::string &mode = id(${uid}_mode).state, &fan = id(${uid}_fan).state;
+      ui::checked(id(${uid}_mode_off), mode == "off");
+      ui::checked(id(${uid}_mode_heat), mode == "heat");
+      ui::checked(id(${uid}_mode_cool), mode == "cool");
+      ui::checked(id(${uid}_mode_auto), mode == "auto" || mode == "heat_cool");
+      ui::checked(id(${uid}_mode_fan_only), mode == "fan_only");
+      ui::checked(id(${uid}_fan_low), fan == "low");
+      ui::checked(id(${uid}_fan_medium), fan == "medium");
+      ui::checked(id(${uid}_fan_high), fan == "high");
+      ui::checked(id(${uid}_fan_auto), fan == "auto");

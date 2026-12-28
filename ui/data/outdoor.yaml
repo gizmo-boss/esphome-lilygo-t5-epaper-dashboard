@@ -1,0 +1,15 @@
+sensor:
+- id: outdoor_temp
+  platform: homeassistant
+  entity_id: sensor.outdoor_temperature_temperature
+  on_value:
+  - lambda: ui::number(id(outdoor_home_temp), "%.1f°", x);
+- id: outdoor_humidity
+  platform: homeassistant
+  entity_id: sensor.outdoor_temperature_humidity
+  on_value:
+  - lambda: ui::number(id(outdoor_home_humidity), "%.0f%%", x);
+# The living room is the other big one on Home; the rest is in devices/room.yaml.
+- id: !extend living_room_humidity
+  on_value:
+  - lambda: ui::number(id(living_room_home_humidity), "%.0f%%", x);

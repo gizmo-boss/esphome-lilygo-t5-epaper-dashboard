@@ -1,0 +1,54 @@
+id: home
+<<: !include ../widgets/page.yaml
+on_load:
+- script.execute: { id: page_shown, page: 0 }
+widgets:
+- label: { id: home_clock, x: 24, y: -4, text_font: num_clock, text: "--:--" }
+- label: { id: home_date, x: 32, y: 212, text_font: text_lg, text: " " }
+# Air alert status, or that the readings are stale.
+- label: { id: home_status_icon, x: 32, y: 275, text_font: icons_sm, text_color: "${color_caption}", text: "\U000F05AA" }
+- label: { id: home_status, x: 74, y: 277, text_color: "${color_caption}", text: "Connecting to Home Assistant" }
+# Instead of the line above while the home runs on its battery.
+- obj:
+    id: home_battery
+    x: 32
+    y: 268
+    width: SIZE_CONTENT
+    height: 58
+    radius: 14
+    pad_right: 18
+    bg_color: ${color_ink}
+    bg_opa: COVER
+    text_color: ${color_paper}
+    hidden: true
+    scrollable: false
+    widgets:
+    - label: { align: LEFT_MID, x: 10, text_font: icons_sm, text: "\U000F0079" }
+    - label: { id: home_battery_text, align: LEFT_MID, x: 50, text_font: text_ml, text: " " }
+- obj:
+    <<: !include { file: ../widgets/big_temp.yaml, vars: { uid: outdoor, name: "Outdoor", y: 20 } }
+- obj:
+    <<: !include { file: ../widgets/big_temp.yaml, vars: { uid: living_room, name: "Living room", y: 186 } }
+- obj: { x: 32, y: 340, width: 896, height: 2, bg_color: "${color_line}", bg_opa: COVER }
+- obj:
+    <<: !include { file: ../widgets/small_temp.yaml, vars: { uid: bedroom, name: "Bedroom", x: 32, w: 104 } }
+- obj:
+    <<: !include { file: ../widgets/small_temp.yaml, vars: { uid: bathroom, name: "Bath", x: 356, w: 54 } }
+- obj:
+    <<: !include { file: ../widgets/small_temp.yaml, vars: { uid: corridor, name: "Hall", x: 680, w: 46 } }
+# Covers the row above during an air alert.
+- obj:
+    id: home_alert
+    x: 0
+    y: 336
+    width: 960
+    height: 100
+    bg_color: ${color_ink}
+    bg_opa: COVER
+    text_color: ${color_paper}
+    hidden: true
+    scrollable: false
+    widgets:
+    - label: { align: LEFT_MID, x: 30, text_font: icons_lg, text: "\U000F0499" }
+    - label: { id: home_alert_text, align: LEFT_MID, x: 114, text_font: text_xl, text: "Air alert" }
+    - label: { id: home_alert_time, align: RIGHT_MID, x: -32, text_font: text_lg, text: " " }

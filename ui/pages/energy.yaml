@@ -1,0 +1,22 @@
+id: energy
+<<: !include ../widgets/page.yaml
+on_load:
+- script.execute: { id: page_shown, page: 3 }
+widgets:
+- label: { id: source_icon, x: 32, y: 30, text_font: icons, text: "\U000F0028" }
+- label: { id: source_value, x: 92, y: 20, text_font: text_xl, text: "Source: --" }
+- label: { id: source_time, align: TOP_RIGHT, x: -32, y: 28, text_font: text_lg, text: " " }
+- obj: { x: 32, y: 104, width: 420, height: 2, bg_color: "${color_line}", bg_opa: COVER }
+- label: { x: 32, y: 118, text_color: "${color_caption}", text: "Battery" }
+- label: { id: battery_status_value, align: TOP_RIGHT, x: -508, y: 118, text_color: "${color_caption}", text: " " }
+- label: { id: battery_soc_value, x: 26, y: 136, text_font: num_xl, text: "--" }
+- bar: { id: battery_bar, x: 32, y: 324, width: 420, height: 40, min_value: 0, max_value: 100, value: 0 }
+- label: { id: battery_energy_value, x: 32, y: 380, text_font: text_md, text: " " }
+- obj:
+    <<: !include { file: ../widgets/stat.yaml, vars: { uid: power, x: 492, y: 104, name: "Grid power", unit: kW } }
+- obj:
+    <<: !include { file: ../widgets/stat.yaml, vars: { uid: voltage, x: 722, y: 104, name: "Grid voltage", unit: V } }
+- obj:
+    <<: !include { file: ../widgets/stat.yaml, vars: { uid: battery_power, x: 492, y: 274, name: "Battery power", unit: W } }
+- obj:
+    <<: !include { file: ../widgets/stat.yaml, vars: { uid: battery_voltage, x: 722, y: 274, name: "Battery voltage", unit: V } }

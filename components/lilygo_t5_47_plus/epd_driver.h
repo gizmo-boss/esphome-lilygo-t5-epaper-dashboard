@@ -165,6 +165,20 @@ void IRAM_ATTR epd_draw_image(Rect_t area, uint8_t *data, DrawMode_t mode);
 void IRAM_ATTR epd_draw_frame_1bit(Rect_t area, uint8_t *ptr, DrawMode_t mode, int32_t time);
 
 /**
+ * @brief Drive full-width rows with a separate operation for every pixel.
+ *
+ * Unlike epd_push_pixels this can lighten one pixel and leave its neighbour
+ * alone, so an area can be erased without flashing it.
+ *
+ * @param y       First row.
+ * @param height  Number of rows.
+ * @param ops     EPD_WIDTH / 4 bytes per row, two bits per pixel, leftmost
+ *                pixel in the lowest bits: 0 = leave, 1 = darken, 2 = lighten.
+ * @param time    How long to drive each row, in tenths of a microsecond.
+ */
+void epd_drive_rows(int32_t y, int32_t height, const uint8_t *ops, int16_t time);
+
+/**
  * @brief Rectancle representing the whole screen area.
  */
 Rect_t epd_full_screen();
