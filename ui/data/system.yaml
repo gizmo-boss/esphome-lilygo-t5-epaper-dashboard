@@ -1,0 +1,17 @@
+# Clock and connection. E-paper keeps showing the last readings when Home
+# Assistant is gone, so Home has to say that they are old.
+globals:
+- id: ha_connected
+  type: bool
+  initial_value: 'false'
+
+time:
+- id: !extend ha_time
+  on_time_sync:
+  - script.execute: render_clock
+  on_time:
+  - seconds: 0
+    then:
+    - script.execute: hurry_display
+    - script.execute: render_clock
+    - script.execute: render_status # the duration of an air alert

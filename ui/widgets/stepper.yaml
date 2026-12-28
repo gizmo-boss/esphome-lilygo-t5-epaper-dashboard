@@ -1,0 +1,14 @@
+# The - and + around a target temperature. required vars: align, index, delta, icon
+align: ${align}
+y: 168
+width: 80
+height: 76
+radius: 14
+border_width: 3
+border_color: ${color_ink}
+scrollable: false
+clickable: true
+on_click:
+- script.execute: { id: step_climate_target, index: "${index}", delta: "${delta}" }
+widgets:
+- label: { align: CENTER, text_font: icons, text: "${icon}" }

@@ -1,0 +1,39 @@
+globals:
+- id: air_alert_started_at # millis(), 0 = no alert
+  type: uint32_t
+  initial_value: '0'
+
+binary_sensor:
+- id: air_alert_active
+  platform: homeassistant
+  entity_id: binary_sensor.m_kiiv_air
+  trigger_on_initial_state: true
+  on_state:
+  - lambda: 'id(air_alert_started_at) = x ? std::max<uint32_t>(1, millis()) : 0;'
+  - script.execute: render_status
+  - script.execute: hurry_display
+  - if:
+      condition:
+        lambda: return x && id(current_page) != 0;
+      then:
+      - lvgl.page.show: home
+
+sensor:
+- id: air_alert_yellow_today
+  platform: homeassistant
+  entity_id: sensor.m_kiiv_air_alert_today_count_yellow
+  on_value:
+  - script.execute: render_status
+- id: air_alert_red_today
+  platform: homeassistant
+  entity_id: sensor.m_kiiv_air_alert_today_count_red
+  on_value:
+  - script.execute: render_status
+
+text_sensor:
+- id: air_alert_level # safe / yellow / red
+  platform: homeassistant
+  entity_id: sensor.m_kiiv
+  on_value:
+  - script.execute: render_status
+  - script.execute: hurry_display

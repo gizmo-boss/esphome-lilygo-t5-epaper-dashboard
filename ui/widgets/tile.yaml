@@ -1,0 +1,13 @@
+# A device on Rooms; black while it is on.
+# required vars: uid, col, row, rows
+id: ${uid}_tile
+x: ${24 + col * 232}
+y: ${90 + row * (348 // rows)}
+width: 216
+height: ${348 // rows - 12}
+radius: 16
+border_width: 3
+border_color: ${color_ink}
+scrollable: false
+clickable: true
+checked: { bg_color: "${color_ink}", bg_opa: COVER, text_color: "${color_paper}" }

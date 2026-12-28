@@ -1,0 +1,37 @@
+# Every device on the panel, one line each. A line creates the tile, the Home
+# Assistant bindings and the commands; there is nothing else to edit, except
+# that a new lamp or climate device also goes into count_lights or
+# count_climate in ui/scripts.yaml.
+#
+# col = room (0-3 from the left), row = place in the column of `rows` tiles.
+
+# Bedroom
+room_bedroom: !include { file: room.yaml, vars: { uid: bedroom, name: "Bedroom", col: 0, sensor: sensor.bedroom_temp } }
+bedroom_light: !include { file: switch.yaml, vars: { uid: bedroom_light, entity: switch.sonoff_10012750d9_1, name: Main, icon: "\U000F0336", col: 0, row: 0, rows: 3 } }
+torsher: !include { file: switch.yaml, vars: { uid: torsher, entity: switch.bedroom_floor_lamp, name: Torsher, icon: "\U000F0336", col: 0, row: 1, rows: 3 } }
+stylage_light: !include { file: dimmable_light.yaml, vars: { uid: stylage_light, entity: light.stylage_rgb_light, name: Stylage, col: 0, row: 2, rows: 3 } }
+
+# Living room, its temperature is one of the two big ones on Home
+room_living_room: !include { file: room.yaml, vars: { uid: living_room, name: "Living room", col: 1, sensor: sensor.livingroom_temp } }
+living_room_light: !include { file: switch.yaml, vars: { uid: living_room_light, entity: switch.sonoff_1001275592_1, name: Main, icon: "\U000F0336", col: 1, row: 0, rows: 3 } }
+kitchen_light: !include { file: switch.yaml, vars: { uid: kitchen_light, entity: switch.sonoff_1001275136_3, name: Kitchen, icon: "\U000F0336", col: 1, row: 1, rows: 3 } }
+dinner_table: !include { file: switch.yaml, vars: { uid: dinner_table, entity: switch.sonoff_1001275592_3, name: Table, icon: "\U000F0336", col: 1, row: 2, rows: 3 } }
+
+# Bathroom
+room_bathroom: !include { file: room.yaml, vars: { uid: bathroom, name: "Bathroom", col: 2, sensor: sensor.bathroom_temp } }
+bathroom_light: !include { file: switch.yaml, vars: { uid: bathroom_light, entity: switch.sonoff_1001275189_1, name: Main, icon: "\U000F0336", col: 2, row: 0, rows: 3 } }
+mirror: !include { file: switch.yaml, vars: { uid: mirror, entity: switch.sonoff_1001275189_2, name: Mirror, icon: "\U000F0336", col: 2, row: 1, rows: 3 } }
+fan: !include { file: switch.yaml, vars: { uid: fan, entity: switch.sonoff_1000af2f21_1, name: Fan, icon: "\U000F0210", col: 2, row: 2, rows: 3 } }
+
+# Hall
+room_corridor: !include { file: room.yaml, vars: { uid: corridor, name: "Hall", col: 3, sensor: sensor.corridor_temp } }
+corridor_light: !include { file: switch.yaml, vars: { uid: corridor_light, entity: switch.sonoff_1001275136_2, name: Hall, icon: "\U000F0336", col: 3, row: 0, rows: 2 } }
+closet_light: !include { file: switch.yaml, vars: { uid: closet_light, entity: switch.sonoff_1000b1b936_3, name: Closet, icon: "\U000F0336", col: 3, row: 1, rows: 2 } }
+
+# Climate, `index` is the column. The second line holds the mode buttons.
+thermostat: !include { file: climate.yaml, vars: { uid: thermostat, index: 0, entity: climate.thermostat_thermostat, name: "Underfloor" } }
+thermostat_modes: !include { file: climate_modes_floor.yaml, vars: { uid: thermostat, index: 0, entity: climate.thermostat_thermostat } }
+livingroom_ac: !include { file: climate.yaml, vars: { uid: livingroom_ac, index: 1, entity: climate.c6a1a756, name: "Living room AC" } }
+livingroom_ac_modes: !include { file: climate_modes_ac.yaml, vars: { uid: livingroom_ac, index: 1, entity: climate.c6a1a756 } }
+bedroom_ac: !include { file: climate.yaml, vars: { uid: bedroom_ac, index: 2, entity: climate.c6a1ab8f, name: "Bedroom AC" } }
+bedroom_ac_modes: !include { file: climate_modes_ac.yaml, vars: { uid: bedroom_ac, index: 2, entity: climate.c6a1ab8f } }

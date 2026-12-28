@@ -1,0 +1,16 @@
+# A brightness on the lamp page; 0 turns the lamp off. required vars: index, value, name
+id: lamp_preset_${value}
+x: ${24 + index * 154}
+y: 300
+width: 141
+height: 116
+radius: 16
+border_width: 3
+border_color: ${color_ink}
+scrollable: false
+clickable: true
+checked: { bg_color: "${color_ink}", bg_opa: COVER, text_color: "${color_paper}" }
+on_click:
+- script.execute: { id: set_lamp_brightness, percent: "${value}" }
+widgets:
+- label: { align: CENTER, text_font: text_lg, text: "${name}" }

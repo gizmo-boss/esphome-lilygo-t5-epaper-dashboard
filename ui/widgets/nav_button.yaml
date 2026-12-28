@@ -1,0 +1,19 @@
+# required vars: index, x, w, page, icon, name. The second line shows live state.
+id: nav_${page}
+x: ${x}
+y: 447
+width: ${w}
+height: 93
+scrollable: false
+clickable: true
+checked: { bg_color: "${color_ink}", bg_opa: COVER, text_color: "${color_paper}" }
+on_click:
+- if:
+    condition:
+      lambda: return id(current_page) != ${index};
+    then:
+    - lvgl.page.show: ${page}
+widgets:
+- label: { align: LEFT_MID, x: 18, text_font: icons, text: "${icon}" }
+- label: { id: "nav_${page}_name", align: LEFT_MID, x: 72, y: -15, text_font: text_md, text: "${name}" }
+- label: { id: "nav_${page}_state", align: LEFT_MID, x: 72, y: 16, text_font: text_sm, text: "--" }

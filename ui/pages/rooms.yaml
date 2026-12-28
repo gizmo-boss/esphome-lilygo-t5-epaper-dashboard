@@ -1,0 +1,5 @@
+# Room headers and device tiles come from ui/devices/.
+id: rooms
+<<: !include ../widgets/page.yaml
+on_load:
+- script.execute: { id: page_shown, page: 1 }

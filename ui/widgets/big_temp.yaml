@@ -1,0 +1,11 @@
+# A temperature to read from the sofa.
+# required vars: uid, name, y
+x: 616
+y: ${y}
+width: 312
+height: 150
+scrollable: false
+widgets:
+- label: { x: 0, y: 0, text_font: text_md, text: "${name}" }
+- label: { id: "${uid}_home_humidity", align: TOP_RIGHT, y: 3, text_color: "${color_caption}", text: " " }
+- label: { id: "${uid}_home_temp", x: -4, y: 22, text_font: num_lg, text: "--" }

@@ -1,0 +1,15 @@
+# One value of a setting. required vars: setting, value, index, count, name
+id: ${setting}_${value}
+x: ${index * 470 // count}
+y: 0
+width: ${(index + 1) * 470 // count - index * 470 // count}
+height: 100%
+scrollable: false
+clickable: true
+checked: { bg_color: "${color_ink}", bg_opa: COVER, text_color: "${color_paper}" }
+on_click:
+- lambda: id(${setting}) = ${value};
+- script.execute: render_settings
+- script.execute: apply_display_settings
+widgets:
+- label: { align: CENTER, text: "${name}" }

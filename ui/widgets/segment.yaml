@@ -1,0 +1,17 @@
+# One choice in a row. required vars: id, index, count, font, text, action, entity, field, value
+id: ${id}
+x: ${index * 274 // count}
+y: 0
+width: ${(index + 1) * 274 // count - index * 274 // count}
+height: 100%
+scrollable: false
+clickable: true
+checked: { bg_color: "${color_ink}", bg_opa: COVER, text_color: "${color_paper}" }
+on_click:
+- homeassistant.action:
+    action: ${action}
+    data:
+      entity_id: ${entity}
+      ${field}: ${value}
+widgets:
+- label: { align: CENTER, text_font: "${font}", text: "${text}" }

@@ -1,0 +1,113 @@
+# LilyGo T5 4.7" S3: e-paper, touch, button, battery.
+esphome:
+  on_boot:
+    priority: -100
+    then:
+    - script.execute: apply_display_settings
+  platformio_options:
+    board_build.f_flash: 80000000L
+    board_build.flash_mode: qio
+    board_build.psram_type: opi
+    board_build.arduino.memory_type: qio_opi
+    build_flags: # required by the display driver
+    - "-DBOARD_HAS_PSRAM"
+    - "-DARDUINO_USB_MODE=1"
+    - "-DARDUINO_USB_CDC_ON_BOOT=1"
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: arduino
+    advanced:
+      loop_task_stack_size: 32768
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+external_components:
+- source:
+    type: local
+    path: components
+  components: [lilygo_t5_47_plus]
+
+i2c:
+  sda: 18
+  scl: 17
+
+display:
+- id: main_display
+  platform: lilygo_t5_47_plus
+  # Changes are drawn without flashing. That leaves faint traces, which a
+  # flashing refresh removes: on every page change, and as often as set on the
+  # Settings page.
+  # Raise if old digits stay visible, lower for a faster refresh.
+  erase_frames: 6
+
+lvgl:
+  # Calls the display after each render, which is what starts a refresh.
+  update_when_display_idle: true
+
+touchscreen:
+- id: main_touchscreen
+  platform: lilygo_t5_47_plus
+  display: main_display
+  update_interval: 50ms
+  transform:
+    swap_xy: true
+    mirror_y: true
+  on_touch:
+  - script.execute: hurry_display
+  - logger.log: { format: "Touch x=%d y=%d", args: [touch.x, touch.y] }
+
+binary_sensor:
+# The button on the side: back to Home, on a freshly cleaned screen.
+- id: side_button
+  platform: gpio
+  pin:
+    number: GPIO21
+    mode: { input: true, pullup: true }
+    inverted: true
+  filters:
+  - delayed_on: 20ms
+  on_press:
+  - lvgl.page.show: home
+  - script.execute: clean_display
+
+sensor:
+- platform: lilygo_t5_47_plus
+  battery_level:
+    id: panel_battery
+    name: "Battery Level"
+    on_value:
+    - script.execute: render_panel
+  battery_voltage:
+    id: panel_voltage
+    internal: true
+  update_interval: 60s
+
+debug: # for the reset reason below
+
+text_sensor:
+# Why the panel last restarted: a crash, power, or which part asked for it.
+- platform: debug
+  reset_reason:
+    name: Reset Reason
+    entity_category: diagnostic
+
+script:
+# Implemented per display: run_sdl.yaml has empty ones.
+- id: hurry_display
+  then:
+  - lambda: id(main_display).hurry();
+- id: clean_display
+  then:
+  - lambda: id(main_display).clear_screen();
+- id: apply_display_settings
+  then:
+  - lambda: |-
+      // Touches, the clock and alerts don't wait for this, see hurry_display.
+      id(main_display).set_min_interval_ms(id(setting_data) * 1000);
+      id(main_display).set_full_update_every_ms(id(setting_clean) * 60000);

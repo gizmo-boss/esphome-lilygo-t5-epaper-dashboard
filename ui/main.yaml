@@ -1,0 +1,96 @@
+font: !include ../fonts/fonts.yaml
+script: !include scripts.yaml
+
+globals:
+# Page on screen: 0 home, 1 rooms, 2 climate, 3 energy, 4 lamp, 5 settings.
+- id: current_page
+  type: int
+  initial_value: '-1'
+# The lamp on the lamp page.
+- id: lamp_entity
+  type: std::string
+# Target per device, by the `index` given in devices/index.yaml. Holds what was
+# tapped until Home Assistant confirms it. -1 = unknown.
+- id: climate_target
+  type: std::array<int, 3>
+  initial_value: '{-1, -1, -1}'
+# Chosen on the Settings page, kept across restarts.
+- id: setting_home # seconds without touches until the panel returns to Home, 0 = never
+  type: int
+  restore_value: true
+  initial_value: '60'
+- id: setting_data # seconds, readings that change by themselves are shown at most this often
+  type: int
+  restore_value: true
+  initial_value: '10'
+- id: setting_clean # minutes between flashing refreshes
+  type: int
+  restore_value: true
+  initial_value: '60'
+
+esphome:
+  includes:
+  - ui/ui.h
+
+lvgl:
+  displays: [main_display]
+  touchscreens:
+  - touchscreen_id: main_touchscreen
+  default_font: text_sm
+  theme: !include theme.yaml
+  buffer_size: 12%
+  on_idle:
+  - timeout: !lambda "return id(setting_home) == 0 ? UINT32_MAX : id(setting_home) * 1000;"
+    then:
+    - if:
+        condition:
+          lambda: return id(current_page) != 0;
+        then:
+        - lvgl.page.show: home
+  top_layer:
+    widgets:
+    - obj: { x: 0, y: 444, width: 960, height: 3, bg_color: "${color_ink}", bg_opa: COVER }
+    - obj:
+        <<: !include { file: widgets/nav_button.yaml, vars: { index: 0, x: 0, w: 180, page: home, icon: "\U000F06A1", name: Home } }
+    - obj:
+        <<: !include { file: widgets/nav_button.yaml, vars: { index: 1, x: 180, w: 220, page: rooms, icon: "\U000F0336", name: Rooms } }
+    - obj:
+        <<: !include { file: widgets/nav_button.yaml, vars: { index: 2, x: 400, w: 220, page: climate, icon: "\U000F050F", name: Climate } }
+    - obj:
+        <<: !include { file: widgets/nav_button.yaml, vars: { index: 3, x: 620, w: 244, page: energy, icon: "\U000F140C", name: Energy } }
+    # Settings. Below 20% the gear gives way to the charge of the panel's battery.
+    - obj:
+        id: nav_settings
+        x: 864
+        y: 447
+        width: 96
+        height: 93
+        scrollable: false
+        clickable: true
+        checked: { bg_color: "${color_ink}", bg_opa: COVER, text_color: "${color_paper}" }
+        on_click:
+        - if:
+            condition:
+              lambda: return id(current_page) != 5;
+            then:
+            - lvgl.page.show: settings
+        widgets:
+        - label: { id: nav_settings_gear, align: CENTER, text_font: icons, text: "\U000F08BB" }
+        - label: { id: nav_settings_low, align: CENTER, y: -14, text_font: icons, text: "\U000F10CD", hidden: true }
+        - label: { id: nav_settings_percent, align: CENTER, y: 24, text_font: text_sm, text: " ", hidden: true }
+  pages:
+  # Fixed 960x540 layout, the lowest 96 px are the navigation bar.
+  - <<: !include pages/home.yaml
+  - <<: !include pages/rooms.yaml
+  - <<: !include pages/climate.yaml
+  - <<: !include pages/energy.yaml
+  - <<: !include pages/lamp.yaml
+  - <<: !include pages/settings.yaml
+
+packages:
+  <<: !include devices/index.yaml
+  data_energy: !include data/energy.yaml
+  data_outdoor: !include data/outdoor.yaml
+  data_air_alerts: !include data/air_alerts.yaml
+  data_system: !include data/system.yaml
+  data_panel: !include data/panel.yaml

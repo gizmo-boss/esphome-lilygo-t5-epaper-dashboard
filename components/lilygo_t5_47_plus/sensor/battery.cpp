@@ -3,6 +3,7 @@
 #ifdef USE_ESP32_FRAMEWORK_ARDUINO
 
 #include "../board_pins.h"
+#include "../panel_busy.h"
 #include "esphome/core/log.h"
 
 // analogReadMilliVolts() is available from ESP32 Arduino 2.0.0 onwards and
@@ -49,6 +50,10 @@ void LilygoT547PlusBattery::dump_config() {
 }
 
 void LilygoT547PlusBattery::update() {
+  if (panel_busy) {
+    this->set_timeout("retry", 250, [this]() { this->update(); });
+    return;
+  }
   float voltage = this->read_battery_voltage_();
 
   ESP_LOGD(TAG, "Battery voltage: %.3f V", voltage);

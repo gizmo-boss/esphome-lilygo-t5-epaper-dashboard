@@ -84,6 +84,10 @@ void LilygoT547PlusTouchscreen::update_touches() {
   uint8_t touch_state = 0;
   uint8_t data[MAX_TOUCHES][8];
 
+  // Until a complete report arrives the finger is where it was. Returning
+  // without this would count as a release, and one tap as several.
+  this->skip_update_ = true;
+
   err = this->write(GET_TOUCH_STATE, sizeof(GET_TOUCH_STATE));
   if (!i2c_ok(err, this))
     return;
@@ -99,6 +103,7 @@ void LilygoT547PlusTouchscreen::update_touches() {
   }
 
   if (num_of_touches == 0) {
+    this->skip_update_ = false;  // released
     return;
   }
 
@@ -109,6 +114,7 @@ void LilygoT547PlusTouchscreen::update_touches() {
   if (!i2c_ok(err, this))
     return;
 
+  this->skip_update_ = false;
   for (uint8_t i = 0; i < num_of_touches; i++) {
     uint16_t id = data[i][0];
     uint16_t x = encode_uint16(data[i][2], data[i][1]);

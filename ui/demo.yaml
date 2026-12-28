@@ -1,0 +1,48 @@
+# Example readings for run_sdl.yaml.
+script:
+- id: demo_readings
+  then:
+  - lambda: |-
+      id(set_connected).execute(true);
+      id(outdoor_temp).publish_state(-12.5);
+      id(outdoor_humidity).publish_state(92);
+      id(living_room_temp).publish_state(24.5);
+      id(living_room_humidity).publish_state(45);
+      id(bedroom_temp).publish_state(25.0);
+      id(bedroom_humidity).publish_state(48);
+      id(bathroom_temp).publish_state(24.3);
+      id(bathroom_humidity).publish_state(24);
+      id(corridor_temp).publish_state(22.9);
+      id(corridor_humidity).publish_state(54);
+      id(torsher_state).publish_state(true);
+      id(kitchen_light_state).publish_state(true);
+      id(stylage_light_state).publish_state(true);
+      id(stylage_light_brightness).publish_state(128);
+      id(thermostat_mode).publish_state("off");
+      id(thermostat_current).publish_state(24);
+      id(thermostat_target_state).publish_state(24);
+      id(livingroom_ac_mode).publish_state("off");
+      id(livingroom_ac_current).publish_state(25);
+      id(livingroom_ac_target_state).publish_state(23);
+      id(livingroom_ac_fan).publish_state("auto");
+      id(bedroom_ac_mode).publish_state("heat");
+      id(bedroom_ac_current).publish_state(24);
+      id(bedroom_ac_target_state).publish_state(24);
+      id(bedroom_ac_fan).publish_state("low");
+      id(power).publish_state(1.95);
+      id(voltage).publish_state(220);
+      id(battery_soc).publish_state(63);
+      id(battery_voltage).publish_state(27.5);
+      id(battery_power).publish_state(-1250);
+      id(battery_energy_remaining).publish_state(4855);
+      id(source_state).publish_state("offgrid");
+      id(source_duration).publish_state("8h 28min");
+      id(battery_status).publish_state("Discharging");
+      id(battery_time).publish_state("5h 12min");
+      id(air_alert_yellow_today).publish_state(0);
+      id(air_alert_red_today).publish_state(3);
+      id(air_alert_level).publish_state("safe");
+      id(panel_voltage).publish_state(3.98);
+      id(panel_wifi).publish_state(-68);
+      id(panel_battery).publish_state(81);
+      id(render_clock).execute();

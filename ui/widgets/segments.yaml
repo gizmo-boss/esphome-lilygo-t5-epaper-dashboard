@@ -1,0 +1,11 @@
+# The frame around a row of choices. required vars: x, y, h
+x: ${x}
+y: ${y}
+width: 280
+height: ${h}
+radius: 14
+border_width: 3
+border_color: ${color_ink}
+border_post: true
+clip_corner: true
+scrollable: false

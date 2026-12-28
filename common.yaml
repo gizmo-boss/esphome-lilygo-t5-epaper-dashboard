@@ -1,0 +1,49 @@
+# Network, Home Assistant and logging.
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap: # fallback hotspot when the Wi-Fi is unreachable
+    ssid: "lilygo-t5-epaper-fallback"
+    password: !secret ota_password
+
+captive_portal:
+
+ota:
+- platform: esphome
+  password: !secret ota_password
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+time:
+- id: ha_time
+  platform: homeassistant
+
+sensor:
+- id: panel_wifi
+  platform: wifi_signal
+  update_interval: 60s
+  internal: true
+  on_value:
+  - script.execute: render_panel
+
+button:
+- platform: restart
+  name: Restart
+
+# Home says when the readings are old, see render_status in ui/scripts.yaml.
+interval:
+- interval: 2s
+  then:
+  - if:
+      condition:
+        # Without this option `esphome logs` would count as Home Assistant.
+        api.connected:
+          state_subscription_only: true
+      then:
+      - script.execute: { id: set_connected, connected: true }
+      else:
+      - script.execute: { id: set_connected, connected: false }

@@ -1,0 +1,19 @@
+# Everything tappable is a plain `obj`, not a `button`: buttons react to being
+# pressed, and on e-paper that costs an extra refresh.
+obj:
+  text_color: ${color_ink} # the built-in theme would reset it on every nested obj
+  bg_opa: TRANSP
+  border_width: 0
+  radius: 0
+  pad_all: 0
+  shadow_width: 0
+bar:
+  bg_opa: TRANSP
+  border_color: ${color_ink}
+  border_width: 3
+  radius: 10
+  pad_all: 7
+  indicator:
+    bg_color: ${color_ink}
+    bg_opa: COVER
+    radius: 4

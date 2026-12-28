@@ -1,0 +1,71 @@
+# The panel itself: its battery and connection on the left, settings on the right.
+id: settings
+<<: !include ../widgets/page.yaml
+on_load:
+- script.execute: render_settings
+- script.execute: { id: page_shown, page: 5 }
+widgets:
+- label: { x: 32, y: 16, text_font: text_md, text: "Panel battery" }
+- label: { id: panel_voltage_value, align: TOP_RIGHT, x: -548, y: 20, text_color: "${color_caption}", text: " " }
+- label: { id: panel_battery_value, x: 28, y: 52, text_font: num_lg, text: "--" }
+- bar: { id: panel_battery_bar, x: 32, y: 190, width: 380, height: 40, min_value: 0, max_value: 100, value: 0 }
+- obj: { x: 32, y: 254, width: 380, height: 2, bg_color: "${color_line}", bg_opa: COVER }
+- label: { x: 32, y: 269, text_color: "${color_caption}", text: "Wi-Fi" }
+- label: { id: panel_wifi_value, align: TOP_RIGHT, x: -548, y: 269, text: "--" }
+- obj: { x: 32, y: 312, width: 380, height: 2, bg_color: "${color_line}", bg_opa: COVER }
+- label: { x: 32, y: 327, text_color: "${color_caption}", text: "Home Assistant" }
+- label: { id: panel_ha_value, align: TOP_RIGHT, x: -548, y: 327, text: "Connecting" }
+- obj: { x: 32, y: 370, width: 380, height: 2, bg_color: "${color_line}", bg_opa: COVER }
+- label: { x: 32, y: 385, text_color: "${color_caption}", text: "Running for" }
+- label: { id: panel_uptime_value, align: TOP_RIGHT, x: -548, y: 385, text: "--" }
+- label: { x: 452, y: 16, text: "Return to Home after" }
+- obj:
+    <<: !include { file: ../widgets/segments.yaml, vars: { x: 452, y: 50, h: 60 } }
+    width: 476
+    widgets:
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_home, value: 30, index: 0, count: 4, name: "30 s" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_home, value: 60, index: 1, count: 4, name: "1 min" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_home, value: 300, index: 2, count: 4, name: "5 min" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_home, value: 0, index: 3, count: 4, name: "Never" } }
+- label: { x: 452, y: 124, text: "Update readings every" }
+- obj:
+    <<: !include { file: ../widgets/segments.yaml, vars: { x: 452, y: 158, h: 60 } }
+    width: 476
+    widgets:
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_data, value: 10, index: 0, count: 3, name: "10 s" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_data, value: 30, index: 1, count: 3, name: "30 s" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_data, value: 60, index: 2, count: 3, name: "1 min" } }
+- label: { x: 452, y: 232, text: "Clean the screen every" }
+- obj:
+    <<: !include { file: ../widgets/segments.yaml, vars: { x: 452, y: 266, h: 60 } }
+    width: 476
+    widgets:
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_clean, value: 30, index: 0, count: 4, name: "30 min" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_clean, value: 60, index: 1, count: 4, name: "1 h" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_clean, value: 180, index: 2, count: 4, name: "3 h" } }
+    - obj:
+        <<: !include { file: ../widgets/setting_choice.yaml, vars: { setting: setting_clean, value: 360, index: 3, count: 4, name: "6 h" } }
+- obj:
+    x: 452
+    y: 354
+    width: 476
+    height: 70
+    radius: 14
+    border_width: 3
+    border_color: ${color_ink}
+    scrollable: false
+    clickable: true
+    on_click:
+    - script.execute: clean_display
+    widgets:
+    - label: { align: CENTER, text_font: text_md, text: "Clean screen now" }
