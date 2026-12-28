@@ -5,3 +5,6 @@
 /secrets.yaml
 /.venv311/
 /.venv_wsl/
+__pycache__/
+*.pyc
+/validate-output.txt
