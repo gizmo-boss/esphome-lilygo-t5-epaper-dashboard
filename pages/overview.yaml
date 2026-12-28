@@ -661,19 +661,19 @@ lvgl:
                   text_color: 0x666666
                   text: "--.- %"
 
-              - label:
-                  id: lbl_overview_outdoor_pressure_icon
-                  align: top_left
-                  x: 38
-                  y: 96
-                  text_font: font_mdi_28
-                  text_color: 0x666666
-                  text: "\U000F029A"
-              - label:
-                  id: lbl_overview_outdoor_pressure
-                  align: top_left
-                  x: 86
-                  y: 100
-                  text_font: font_roboto_22
-                  text_color: 0x666666
-                  text: "---- hPa"
+            #   - label:
+            #       id: lbl_overview_outdoor_pressure_icon
+            #       align: top_left
+            #       x: 38
+            #       y: 96
+            #       text_font: font_mdi_28
+            #       text_color: 0x666666
+            #       text: "\U000F029A"
+            #   - label:
+            #       id: lbl_overview_outdoor_pressure
+            #       align: top_left
+            #       x: 86
+            #       y: 100
+            #       text_font: font_roboto_22
+            #       text_color: 0x666666
+            #       text: "---- hPa"

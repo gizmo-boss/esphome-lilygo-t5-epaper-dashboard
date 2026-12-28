@@ -1,10 +1,10 @@
-# ESPHome Build + Upload (Python 3.11 venv)
+# ESPHome Build + Upload (Python 3.11 or 3.12 venv)
 
 This folder contains a Windows command workflow for ESPHome using `run.yaml` (device) and `run_sdl.yaml` (host preview).
 
 ## Files
 
-- `setup_venv.cmd`: Creates `.venv311` and installs ESPHome.
+- `setup_venv.cmd`: Creates `.venv311` with Python 3.11 (or 3.12 if 3.11 is unavailable) and installs ESPHome.
 - `build.cmd`: Command-based helper (`validate`, `build`, `upload`, `logs`, `run`, `sdl`).
 - `run.yaml`: Device configuration for LilyGo T5.
 - `run_sdl.yaml`: SDL host preview config.
@@ -19,7 +19,7 @@ Open `cmd.exe` in this folder and run:
 setup_venv.cmd
 ```
 
-This creates `.venv311` using Python 3.11 (`py -3.11`) when available.
+This creates `.venv311` using Python 3.11 (`py -3.11`) when available, otherwise Python 3.12 (`py -3.12`).
 
 ## 2) Validate config only (no upload)
 
@@ -83,7 +83,7 @@ build.cmd sdl
 
 - `build.cmd` supports: `validate`, `build`, `upload <device>`, `logs <device>`, `run <device>`, `sdl`.
 - If `.venv311` does not exist, run `setup_venv.cmd` first.
-- If `py -3.11` fails, install Python 3.11 from python.org and ensure the launcher is installed.
+- If neither `py -3.11` nor `py -3.12` works, install one of those Python versions and ensure the launcher is installed.
 - Confirm the correct COM port in Device Manager before uploading.
 
 ## SDL Visual Preview on PC (Host)

@@ -8,8 +8,11 @@ where py >nul 2>nul
 if %ERRORLEVEL%==0 (
   py -3.11 -m venv "%VENV_DIR%"
   if errorlevel 1 (
-    echo Failed to create venv with py -3.11. Ensure Python 3.11 is installed.
-    exit /b 1
+    py -3.12 -m venv "%VENV_DIR%"
+    if errorlevel 1 (
+      echo Failed to create venv with Python 3.11 or 3.12.
+      exit /b 1
+    )
   )
 ) else (
   where python >nul 2>nul

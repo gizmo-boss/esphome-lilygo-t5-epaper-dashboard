@@ -473,13 +473,13 @@ interval:
       - if:
           condition:
             lambda: |-
-              return !isnan(id(outdoor_temp_sensor_temperature).state);
+              return !isnan(id(outdoor_temperature).state);
           then:
             - lvgl.label.update:
                 id: lbl_overview_outdoor_temp_primary
                 text:
                   format: "%.1f"
-                  args: [ id(outdoor_temp_sensor_temperature).state ]
+                  args: [ id(outdoor_temperature).state ]
           else:
             - lvgl.label.update:
                 id: lbl_overview_outdoor_temp_primary
@@ -487,31 +487,17 @@ interval:
       - if:
           condition:
             lambda: |-
-              return !isnan(id(outdoor_temp_sensor_humidity).state);
+              return !isnan(id(outdoor_humidity).state);
           then:
             - lvgl.label.update:
                 id: lbl_overview_outdoor_humidity
                 text:
                   format: "%.1f %%"
-                  args: [ id(outdoor_temp_sensor_humidity).state ]
+                  args: [ id(outdoor_humidity).state ]
           else:
             - lvgl.label.update:
                 id: lbl_overview_outdoor_humidity
                 text: "--.- %"
-      - if:
-          condition:
-            lambda: |-
-              return !isnan(id(outdoor_temp_sensor_pressure).state);
-          then:
-            - lvgl.label.update:
-                id: lbl_overview_outdoor_pressure
-                text:
-                  format: "%.0f hPa"
-                  args: [ id(outdoor_temp_sensor_pressure).state ]
-          else:
-            - lvgl.label.update:
-                id: lbl_overview_outdoor_pressure
-                text: "---- hPa"
 
       - if:
           condition:
