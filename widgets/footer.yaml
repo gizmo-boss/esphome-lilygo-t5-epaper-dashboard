@@ -1,0 +1,180 @@
+# Global footer zone for page navigation (~84 px).
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:
+          id: footer_bar
+          align: bottom_mid
+          y: 0
+          width: 100%
+          height: 84
+          styles: [style_footer]
+          scrollable: false
+          scrollbar_mode: "off"
+          widgets:
+            - obj:
+                id: nav_touch_overview
+                align: left_mid
+                x: 0
+                width: 192
+                height: 72
+                radius: 6
+                border_width: 0
+                bg_opa: 0%
+                clickable: true
+                scrollable: false
+                scrollbar_mode: "off"
+                on_click:
+                  then:
+                    - script.execute: nav_show_overview
+                widgets:
+                  - label:
+                      id: footer_overview
+                      align: center
+                      clickable: false
+                      text_font: font_mdi_36
+                      text_color: black
+                      bg_color: 0xD0D0D0
+                      bg_opa: 100%
+                      radius: 8
+                      pad_left: 12
+                      pad_right: 12
+                      pad_top: 6
+                      pad_bottom: 6
+                      text: "\U000F0826"
+
+            - obj:
+                id: nav_touch_rooms
+                align: left_mid
+                x: 192
+                width: 192
+                height: 72
+                radius: 6
+                border_width: 0
+                bg_opa: 0%
+                clickable: true
+                scrollable: false
+                scrollbar_mode: "off"
+                on_click:
+                  then:
+                    - script.execute: nav_show_rooms
+                widgets:
+                  - label:
+                      id: footer_rooms
+                      align: center
+                      clickable: false
+                      text_font: font_roboto_28
+                      text_color: 0x666666
+                      bg_color: 0xD0D0D0
+                      bg_opa: 0%
+                      radius: 8
+                      pad_left: 12
+                      pad_right: 12
+                      pad_top: 6
+                      pad_bottom: 6
+                      text: "Rooms"
+
+            - obj:
+                id: nav_touch_weather
+                align: left_mid
+                x: 384
+                width: 192
+                height: 72
+                radius: 6
+                border_width: 0
+                bg_opa: 0%
+                clickable: true
+                scrollable: false
+                scrollbar_mode: "off"
+                on_click:
+                  then:
+                    - script.execute: nav_show_weather
+                widgets:
+                  - label:
+                      id: footer_weather
+                      align: center
+                      clickable: false
+                      text_font: font_roboto_28
+                      text_color: 0x666666
+                      bg_color: 0xD0D0D0
+                      bg_opa: 0%
+                      radius: 8
+                      pad_left: 12
+                      pad_right: 12
+                      pad_top: 6
+                      pad_bottom: 6
+                      text: "Weather"
+
+            - obj:
+                id: nav_touch_power
+                align: left_mid
+                x: 576
+                width: 192
+                height: 72
+                radius: 6
+                border_width: 0
+                bg_opa: 0%
+                clickable: true
+                scrollable: false
+                scrollbar_mode: "off"
+                on_click:
+                  then:
+                    - script.execute: nav_show_power
+                widgets:
+                  - label:
+                      id: footer_power
+                      align: center
+                      clickable: false
+                      text_font: font_roboto_28
+                      text_color: 0x666666
+                      bg_color: 0xD0D0D0
+                      bg_opa: 0%
+                      radius: 8
+                      pad_left: 12
+                      pad_right: 12
+                      pad_top: 6
+                      pad_bottom: 6
+                      text: "Power"
+
+            - obj:
+                id: nav_touch_settings
+                align: left_mid
+                x: 768
+                width: 192
+                height: 72
+                radius: 6
+                border_width: 0
+                bg_opa: 0%
+                clickable: true
+                scrollable: false
+                scrollbar_mode: "off"
+                on_click:
+                  then:
+                    - script.execute: nav_show_settings
+                widgets:
+                  - label:
+                      id: footer_settings
+                      align: center
+                      clickable: false
+                      text_font: font_mdi_36
+                      text_color: 0x666666
+                      bg_color: 0xD0D0D0
+                      bg_opa: 0%
+                      radius: 8
+                      pad_left: 12
+                      pad_right: 12
+                      pad_top: 6
+                      pad_bottom: 6
+                      text: "\U000F0493"
+
+            - obj:
+                id: footer_separator
+                align: bottom_mid
+                y: -84
+                width: 100%
+                height: 3
+                radius: 0
+                border_width: 0
+                bg_color: black
+                bg_opa: 100%

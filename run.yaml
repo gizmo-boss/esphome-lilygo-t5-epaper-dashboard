@@ -1,15 +1,38 @@
 substitutions:
   esp_name: "lilygo-t5-epaper"
   friendly_name: "LilyGo T5 ePaper"
+  display_id: "t5_display"
+
+packages:
+  layout_base: !include layout/layout.yaml
+  layout_header: !include layout/header.yaml
+  fonts_base: !include fonts/fonts.yaml
+  page_overview: !include pages/overview.yaml
+  page_rooms: !include pages/rooms.yaml
+  page_weather: !include pages/weather.yaml
+  page_power: !include pages/power.yaml
+  sensors_overview: !include sensors/overview.yaml
+  sensors_power: !include sensors/power.yaml
+  widget_footer: !include widgets/footer.yaml
+  widget_boot_screen: !include widgets/boot_screen.yaml
+  widget_settings_panel: !include widgets/settings_panel.yaml
+  navigation: !include runtime/navigation.yaml
+  runtime_updates: !include runtime/device_updates.yaml
 
 esphome:
   name: ${esp_name}
   friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      - script.execute: nav_show_overview
+      - component.update: ${display_id}
   platformio_options:
     board_build.f_flash: 80000000L
     board_build.flash_mode: qio
     board_build.psram_type: opi
     board_build.arduino.memory_type: qio_opi
+    board_build.arduino.loopTaskStackSize: 32768
     build_flags:  # the first three defines are required for the screen library to function.
       - "-DBOARD_HAS_PSRAM" #OK
       - "-DARDUINO_USB_MODE=1" #OK
@@ -20,6 +43,8 @@ esp32:
   board: esp32-s3-devkitc-1
   framework:
     type: arduino
+    advanced:
+      loop_task_stack_size: 32768
   variant: esp32s3
   flash_size: 16MB
 
@@ -66,14 +91,6 @@ time:
   - platform: homeassistant
     id: ha_time
 
-font:
-  - file: "gfonts://Roboto@700"
-    id: font_time
-    size: 80
-  - file: "gfonts://Roboto@500"
-    id: font_info
-    size: 28
-
 display:
 - platform: lilygo_t5_47_plus
   id: t5_display
@@ -88,45 +105,24 @@ lvgl:
     - t5_display
   touchscreens:
     - touchscreen_id: t5_touch
-  pages:
-    - id: main_page
-      widgets:
-        - label:
-            id: lbl_time
-            align: top_mid
-            y: 24
-            text_font: font_time
-            text_color: black
-            text: "--:--"
-        - label:
-            id: lbl_date
-            align: top_mid
-            y: 130
-            text_font: font_info
-            text_color: black
-            text: "Waiting for HA time..."
-        - label:
-            id: lbl_battery
-            align: top_left
-            x: 40
-            y: 250
-            text_font: font_info
-            text_color: black
-            text: "Battery: --.-- V"
-        - label:
-            id: lbl_charge
-            align: top_left
-            x: 40
-            y: 290
-            text_font: font_info
-            text_color: black
-            text: "Charge: --%"
+
+script:
+  - id: display_refresh
+    mode: queued
+    then:
+      - lambda: |-
+          id(${display_id}).request_full_update();
+      - delay: 200ms
+      - component.update: ${display_id}
 
 touchscreen:
   platform: lilygo_t5_47_plus
   id: t5_touch
   display: t5_display
   update_interval: 100ms
+  transform:
+    swap_xy: true
+    mirror_y: true
   on_touch:
     - logger.log:
         format: "Touch x=%d y=%d"
@@ -144,78 +140,8 @@ binary_sensor:
     on_press:
       then:
         - lambda: |-
-            id(t5_display).request_full_update();
-        - component.update: t5_display
-
-interval:
-  - interval: 30s
-    then:
-      - if:
-          condition:
-            lambda: |-
-              return id(ha_time).now().is_valid();
-          then:
-            - lvgl.label.update:
-                id: lbl_time
-                text: !lambda |-
-                  return id(ha_time).now().strftime("%H:%M");
-            - lvgl.label.update:
-                id: lbl_date
-                text: !lambda |-
-                  return id(ha_time).now().strftime("%a %d %b %Y");
-          else:
-            - lvgl.label.update:
-                id: lbl_time
-                text: "--:--"
-            - lvgl.label.update:
-                id: lbl_date
-                text: "Waiting for HA time..."
-      - if:
-          condition:
-            lambda: |-
-              return !isnan(id(battery_voltage).state);
-          then:
-            - lvgl.label.update:
-                id: lbl_battery
-                text:
-                  format: "Battery: %.2f V"
-                  args: [ id(battery_voltage).state ]
-          else:
-            - lvgl.label.update:
-                id: lbl_battery
-                text: "Battery: --.-- V"
-      - if:
-          condition:
-            lambda: |-
-              return !isnan(id(battery_level).state);
-          then:
-            - lvgl.label.update:
-                id: lbl_charge
-                text:
-                  format: "Charge: %.0f%%"
-                  args: [ id(battery_level).state ]
-          else:
-            - lvgl.label.update:
-                id: lbl_charge
-                text: "Charge: --%"
-      - component.update: t5_display
-
-  - interval: 10min
-    then:
-      - lambda: |-
-          id(t5_display).request_full_update();
-      - component.update: t5_display
-
-sensor:
-  - platform: lilygo_t5_47_plus
-    id: battery_monitor
-    battery_voltage:
-      id: battery_voltage
-      name: "Battery Voltage"
-    battery_level:
-      id: battery_level
-      name: "Battery Level"
-    update_interval: 60s
+            id(${display_id}).request_full_update();
+        - component.update: ${display_id}
 
 # deep_sleep disabled while validating HA sync and display updates.
 # deep_sleep:

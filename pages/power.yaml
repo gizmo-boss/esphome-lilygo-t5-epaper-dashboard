@@ -1,0 +1,331 @@
+# Power page.
+
+lvgl:
+  pages:
+    - id: page_power
+      scrollable: false
+      scrollbar_mode: "off"
+      widgets:
+        # Left: GRID panel
+        - obj:
+            id: panel_grid
+            align: top_left
+            x: 20
+            y: 120
+            width: 456
+            height: 324
+            radius: 8
+            border_width: 2
+            border_color: 0x444444
+            bg_color: 0xF4F4F4
+            scrollable: false
+            scrollbar_mode: "off"
+            widgets:
+              - obj:
+                  id: panel_grid_title_bg
+                  align: top_left
+                  x: -14
+                  y: -14
+                  width: 36
+                  height: 324
+                  radius: 8
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - obj:
+                  id: panel_grid_title_bg_right
+                  align: top_left
+                  x: -6
+                  y: -14
+                  width: 28
+                  height: 324
+                  radius: 0
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - canvas:
+                  id: lbl_grid_panel_title
+                  align: left_mid
+                  x: -7
+                  y: 60
+                  width: 160
+                  height: 36
+                  transparent: true
+                  transform_angle: 270
+                  transform_pivot_x: 0
+                  transform_pivot_y: 0
+                  on_boot:
+                    then:
+                      - lvgl.canvas.draw_text:
+                          id: lbl_grid_panel_title
+                          x: 0
+                          y: 0
+                          text: "GRID"
+                          max_width: 160
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+                      - lvgl.canvas.draw_text:
+                          id: lbl_grid_panel_title
+                          x: 1
+                          y: 0
+                          text: "GRID"
+                          max_width: 160
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+
+              - label:
+                  id: icon_grid_phase_a_power
+                  align: top_left
+                  x: 32
+                  y: 16
+                  text_font: font_mdi_36
+                  text_color: 0x666666
+                  text: "\U000F140B"
+              - label:
+                  id: lbl_grid_phase_a_power_name
+                  align: top_left
+                  x: 90
+                  y: 10
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: "Phase A Power"
+              - label:
+                  id: lbl_grid_phase_a_power_value
+                  align: top_left
+                  x: 90
+                  y: 42
+                  text_font: font_roboto_28
+                  text_color: 0x333333
+                  text: "---.- W"
+
+              - obj:
+                  id: grid_line_1
+                  align: top_left
+                  x: 26
+                  y: 162
+                  width: 416
+                  height: 2
+                  radius: 0
+                  border_width: 0
+                  bg_color: 0x777777
+                  bg_opa: 70%
+
+              - label:
+                  id: icon_grid_phase_a_voltage
+                  align: top_left
+                  x: 32
+                  y: 178
+                  text_font: font_mdi_36
+                  text_color: 0x666666
+                  text: "\U000F0D3E"
+              - label:
+                  id: lbl_grid_phase_a_voltage_name
+                  align: top_left
+                  x: 90
+                  y: 172
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: "Phase A Voltage"
+              - label:
+                  id: lbl_grid_phase_a_voltage_value
+                  align: top_left
+                  x: 90
+                  y: 204
+                  text_font: font_roboto_28
+                  text_color: 0x333333
+                  text: "---.- V"
+
+        - obj:
+            id: power_col_divider
+            align: top_left
+            x: 478
+            y: 120
+            width: 3
+            height: 324
+            radius: 0
+            border_width: 0
+            bg_color: 0x777777
+            bg_opa: 65%
+            scrollable: false
+            scrollbar_mode: "off"
+
+        - obj:
+            id: panel_battery
+            align: top_left
+            x: 483
+            y: 120
+            width: 457
+            height: 324
+            radius: 8
+            border_width: 2
+            border_color: 0x444444
+            bg_color: 0xF4F4F4
+            scrollable: false
+            scrollbar_mode: "off"
+            widgets:
+              - obj:
+                  id: panel_battery_title_bg
+                  align: top_left
+                  x: -14
+                  y: -14
+                  width: 36
+                  height: 324
+                  radius: 8
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - obj:
+                  id: panel_battery_title_bg_right
+                  align: top_left
+                  x: -6
+                  y: -14
+                  width: 28
+                  height: 324
+                  radius: 0
+                  border_width: 0
+                  bg_color: grey
+                  scrollable: false
+                  scrollbar_mode: "off"
+
+              - canvas:
+                  id: lbl_battery_panel_title
+                  align: left_mid
+                  x: -7
+                  y: 60
+                  width: 160
+                  height: 36
+                  transparent: true
+                  transform_angle: 270
+                  transform_pivot_x: 0
+                  transform_pivot_y: 0
+                  on_boot:
+                    then:
+                      - lvgl.canvas.draw_text:
+                          id: lbl_battery_panel_title
+                          x: 0
+                          y: 0
+                          text: "BATTERY"
+                          max_width: 160
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+                      - lvgl.canvas.draw_text:
+                          id: lbl_battery_panel_title
+                          x: 1
+                          y: 0
+                          text: "BATTERY"
+                          max_width: 160
+                          align: LEFT
+                          color: white
+                          font: montserrat_18
+                          letter_space: 2
+
+              - label:
+                  id: icon_battery_soc
+                  align: top_left
+                  x: 32
+                  y: 8
+                  text_font: font_mdi_36
+                  text_color: 0x666666
+                  text: "\U000F0079"
+              - label:
+                  id: lbl_power_batt_soc_name
+                  align: top_left
+                  x: 90
+                  y: 4
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: "Battery SOC"
+              - label:
+                  id: lbl_power_batt_soc_value
+                  align: top_left
+                  x: 90
+                  y: 36
+                  text_font: font_roboto_28
+                  text_color: 0x333333
+                  text: "-- %"
+
+              - obj:
+                  id: battery_line_1
+                  align: top_left
+                  x: 26
+                  y: 108
+                  width: 417
+                  height: 2
+                  radius: 0
+                  border_width: 0
+                  bg_color: 0x777777
+                  bg_opa: 70%
+
+              - label:
+                  id: icon_battery_power
+                  align: top_left
+                  x: 32
+                  y: 118
+                  text_font: font_mdi_36
+                  text_color: 0x666666
+                  text: "\U000F140B"
+              - label:
+                  id: lbl_power_batt_power_name
+                  align: top_left
+                  x: 90
+                  y: 112
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: "Battery Power"
+              - label:
+                  id: lbl_power_batt_power_value
+                  align: top_left
+                  x: 90
+                  y: 144
+                  text_font: font_roboto_28
+                  text_color: 0x333333
+                  text: "---.- W"
+
+              - obj:
+                  id: battery_line_2
+                  align: top_left
+                  x: 26
+                  y: 216
+                  width: 417
+                  height: 2
+                  radius: 0
+                  border_width: 0
+                  bg_color: 0x777777
+                  bg_opa: 70%
+
+              - label:
+                  id: icon_battery_energy
+                  align: top_left
+                  x: 32
+                  y: 226
+                  text_font: font_mdi_36
+                  text_color: 0x666666
+                  text: "\U000F0079"
+              - label:
+                  id: lbl_power_batt_energy_name
+                  align: top_left
+                  x: 90
+                  y: 220
+                  text_font: font_roboto_22
+                  text_color: 0x666666
+                  text: "Energy Remaining"
+              - label:
+                  id: lbl_power_batt_energy_value
+                  align: top_left
+                  x: 90
+                  y: 252
+                  text_font: font_roboto_28
+                  text_color: 0x333333
+                  text: "---.- kWh"

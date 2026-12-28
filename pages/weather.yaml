@@ -1,0 +1,272 @@
+# Weather page.
+
+lvgl:
+  pages:
+    - id: page_weather
+      scrollable: false
+      scrollbar_mode: "off"
+      widgets:
+        - label:
+            id: lbl_weather_title
+            align: top_left
+            x: 22
+            y: 120
+            text_font: font_roboto_34
+            text_color: black
+            text: "Weather Forecast"
+
+        - label:
+            id: lbl_weather_now_icon
+            align: top_left
+            x: 22
+            y: 166
+            text_font: font_mdi_36
+            text_color: 0x444444
+            text: "\U000F0590"
+
+        - label:
+            id: lbl_weather_now_state
+            align: top_left
+            x: 74
+            y: 170
+            text_font: font_roboto_28
+            text_color: 0x333333
+            text: "Loading forecast..."
+
+        - label:
+            id: lbl_weather_now_temp
+            align: top_right
+            x: -24
+            y: 170
+            text_font: font_roboto_28
+            text_color: 0x333333
+            text: "--.- C"
+
+        - obj:
+            id: weather_cards_panel
+            align: top_left
+            x: 20
+            y: 214
+            width: 920
+            height: 220
+            radius: 10
+            border_width: 2
+            border_color: 0x444444
+            bg_color: 0xF4F4F4
+            scrollable: false
+            scrollbar_mode: "off"
+            widgets:
+              - obj:
+                  id: weather_day_1_card
+                  align: top_left
+                  x: 10
+                  y: 10
+                  width: 172
+                  height: 198
+                  radius: 8
+                  border_width: 1
+                  border_color: 0x999999
+                  bg_color: white
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: lbl_weather_day1_name
+                        align: top_mid
+                        y: 10
+                        text_font: font_roboto_22
+                        text_color: black
+                        text: "---"
+                    - label:
+                        id: lbl_weather_day1_icon
+                        align: top_mid
+                        y: 52
+                        text_font: font_mdi_36
+                        text_color: 0x444444
+                        text: "\U000F0590"
+                    - label:
+                        id: lbl_weather_day1_high
+                        align: top_mid
+                        y: 108
+                        text_font: font_roboto_28
+                        text_color: 0x222222
+                        text: "--.- C"
+                    - label:
+                        id: lbl_weather_day1_low
+                        align: top_mid
+                        y: 148
+                        text_font: font_roboto_22
+                        text_color: 0x555555
+                        text: "--.- C"
+
+              - obj:
+                  id: weather_day_2_card
+                  align: top_left
+                  x: 190
+                  y: 10
+                  width: 172
+                  height: 198
+                  radius: 8
+                  border_width: 1
+                  border_color: 0x999999
+                  bg_color: white
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: lbl_weather_day2_name
+                        align: top_mid
+                        y: 10
+                        text_font: font_roboto_22
+                        text_color: black
+                        text: "---"
+                    - label:
+                        id: lbl_weather_day2_icon
+                        align: top_mid
+                        y: 52
+                        text_font: font_mdi_36
+                        text_color: 0x444444
+                        text: "\U000F0590"
+                    - label:
+                        id: lbl_weather_day2_high
+                        align: top_mid
+                        y: 108
+                        text_font: font_roboto_28
+                        text_color: 0x222222
+                        text: "--.- C"
+                    - label:
+                        id: lbl_weather_day2_low
+                        align: top_mid
+                        y: 148
+                        text_font: font_roboto_22
+                        text_color: 0x555555
+                        text: "--.- C"
+
+              - obj:
+                  id: weather_day_3_card
+                  align: top_left
+                  x: 370
+                  y: 10
+                  width: 172
+                  height: 198
+                  radius: 8
+                  border_width: 1
+                  border_color: 0x999999
+                  bg_color: white
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: lbl_weather_day3_name
+                        align: top_mid
+                        y: 10
+                        text_font: font_roboto_22
+                        text_color: black
+                        text: "---"
+                    - label:
+                        id: lbl_weather_day3_icon
+                        align: top_mid
+                        y: 52
+                        text_font: font_mdi_36
+                        text_color: 0x444444
+                        text: "\U000F0590"
+                    - label:
+                        id: lbl_weather_day3_high
+                        align: top_mid
+                        y: 108
+                        text_font: font_roboto_28
+                        text_color: 0x222222
+                        text: "--.- C"
+                    - label:
+                        id: lbl_weather_day3_low
+                        align: top_mid
+                        y: 148
+                        text_font: font_roboto_22
+                        text_color: 0x555555
+                        text: "--.- C"
+
+              - obj:
+                  id: weather_day_4_card
+                  align: top_left
+                  x: 550
+                  y: 10
+                  width: 172
+                  height: 198
+                  radius: 8
+                  border_width: 1
+                  border_color: 0x999999
+                  bg_color: white
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: lbl_weather_day4_name
+                        align: top_mid
+                        y: 10
+                        text_font: font_roboto_22
+                        text_color: black
+                        text: "---"
+                    - label:
+                        id: lbl_weather_day4_icon
+                        align: top_mid
+                        y: 52
+                        text_font: font_mdi_36
+                        text_color: 0x444444
+                        text: "\U000F0590"
+                    - label:
+                        id: lbl_weather_day4_high
+                        align: top_mid
+                        y: 108
+                        text_font: font_roboto_28
+                        text_color: 0x222222
+                        text: "--.- C"
+                    - label:
+                        id: lbl_weather_day4_low
+                        align: top_mid
+                        y: 148
+                        text_font: font_roboto_22
+                        text_color: 0x555555
+                        text: "--.- C"
+
+              - obj:
+                  id: weather_day_5_card
+                  align: top_left
+                  x: 730
+                  y: 10
+                  width: 172
+                  height: 198
+                  radius: 8
+                  border_width: 1
+                  border_color: 0x999999
+                  bg_color: white
+                  scrollable: false
+                  scrollbar_mode: "off"
+                  widgets:
+                    - label:
+                        id: lbl_weather_day5_name
+                        align: top_mid
+                        y: 10
+                        text_font: font_roboto_22
+                        text_color: black
+                        text: "---"
+                    - label:
+                        id: lbl_weather_day5_icon
+                        align: top_mid
+                        y: 52
+                        text_font: font_mdi_36
+                        text_color: 0x444444
+                        text: "\U000F0590"
+                    - label:
+                        id: lbl_weather_day5_high
+                        align: top_mid
+                        y: 108
+                        text_font: font_roboto_28
+                        text_color: 0x222222
+                        text: "--.- C"
+                    - label:
+                        id: lbl_weather_day5_low
+                        align: top_mid
+                        y: 148
+                        text_font: font_roboto_22
+                        text_color: 0x555555
+                        text: "--.- C"

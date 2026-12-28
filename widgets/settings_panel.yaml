@@ -1,0 +1,21 @@
+# Settings panel widget/page fragment.
+
+lvgl:
+  pages:
+    - id: page_settings
+      widgets:
+        - label:
+            id: lbl_settings_title
+            align: top_mid
+            y: 140
+            text_font: font_roboto_28
+            text_color: black
+            text: "Settings"
+
+        - label:
+            id: lbl_settings_hint
+            align: top_mid
+            y: 190
+            text_font: font_mdi_28
+            text_color: black
+            text: "\U000F0493"
