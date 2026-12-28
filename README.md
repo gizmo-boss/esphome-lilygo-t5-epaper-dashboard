@@ -1,6 +1,6 @@
-# E-paper home panel
+# ESPHome e-paper dashboard for LilyGo T5 4.7" S3 (Home Assistant)
 
-A Home Assistant panel on a LilyGo T5 4.7" S3 (960x540 e-paper with touch) that
+A Home Assistant panel on a LilyGo T5 E-Paper S3 V2.4 (T5-4.7 Plus, ED047TC1 panel, 960x540, touch) that
 stands under the TV: time and temperature readable from the sofa, lights,
 climate and energy at arm's length. Pure ESPHome.
 
@@ -137,7 +137,7 @@ On Windows, ESPHome SDL is best run via WSL (Ubuntu). Native Windows setup usual
 ```bash
 sudo apt update
 sudo apt install -y python3-venv python3-pip libsdl2-dev libsodium-dev build-essential git
-cd /mnt/w/My/esphome-dashboard-lilygo-T5-ePaper-S3-V2.4-touch
+cd /mnt/c/path/to/esphome-lilygo-t5-epaper-dashboard
 python3 -m venv .venv_wsl
 source .venv_wsl/bin/activate
 pip install -U pip esphome
